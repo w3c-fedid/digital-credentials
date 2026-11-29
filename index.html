@@ -184,7 +184,7 @@ ul.index code{color:inherit}
 #index-defined-here .print-only{display:initial}
 }
 </style>
-<meta name="revision" content="ae7edd4aa74114e1529c3dd8181df5d1f746b7e4">
+<meta name="revision" content="51113084eb1b29bc1e54397bf1e6f017b1dd261a">
 <meta name="description" content="This document specifies an API enabling user agents to mediate the
         presentation and issuance of digital credentials, such as a
         driver's license, government-issued identification card, or
@@ -340,7 +340,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   "xref": {
     "profile": "web-platform"
   },
-  "gitRevision": "ae7edd4aa74114e1529c3dd8181df5d1f746b7e4",
+  "gitRevision": "51113084eb1b29bc1e54397bf1e6f017b1dd261a",
   "publishISODate": "2026-11-29T00:00:00.000Z",
   "generatedSubtitle": "W3C Editor's Draft 29 November 2026"
 }</script>
@@ -2521,14 +2521,14 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-12">verifiers</a> (verifier-verifier linkability), or colludes with an
           <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-issuers" id="ref-for-index-term-issuers-9">issuer</a> to link a <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-5">presentation response</a>
           back to its issuance (verifier-issuer linkability). Whether a
-          presentation is linkable is
-          determined by the <a data-link-type="dfn|abstract-op" href="#dfn-presentation-protocol" class="internalDFN" id="ref-for-dfn-presentation-protocol-23">presentation protocol</a>,
-          credential format, requested <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-claims" id="ref-for-index-term-claims-2">claims</a>, and issuance practices. The
-          API cannot by itself guarantee unlinkability, but <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-23">user agents</a> can
-          still reduce linkability risks through their permission experience.
-          This threat remains relevant here because the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-24">user agent</a> cannot
-          observe the contents of an opaque <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-6">presentation response</a> and so adopts a conservative posture that assumes a
-          presentation may be linkable. See <a href="#unlinkable-presentations" data-matched-text="[[[#unlinkable-presentations]]]" class="sec-ref"><bdi class="secno">11.3.1.2 </bdi>
+          presentation is linkable is determined by the <a data-link-type="dfn|abstract-op" href="#dfn-presentation-protocol" class="internalDFN" id="ref-for-dfn-presentation-protocol-23">presentation protocol</a>, credential format, requested
+          <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-claims" id="ref-for-index-term-claims-2">claims</a>, and issuance practices. The API cannot by itself
+          guarantee unlinkability, but <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-23">user agents</a> can still reduce
+          linkability risks through their permission experience. This threat
+          remains relevant here because the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-24">user agent</a> cannot observe the
+          contents of an opaque <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-6">presentation response</a>
+          and so adopts a conservative posture that assumes a presentation may
+          be linkable. See <a href="#unlinkable-presentations" data-matched-text="[[[#unlinkable-presentations]]]" class="sec-ref"><bdi class="secno">11.3.1.2 </bdi>
           Unlinkable presentations</a>.
         </dd>
       </dl>
@@ -3022,23 +3022,21 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         <p>
           Through the Digital Credentials API, the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-37">user agent</a> can help
           <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-38">verifiers</a> and <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-37">credential managers</a> exchange unlinkable claims,
-          but it does not by itself make a <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-7">presentation response</a> unlinkable: where
-          unlinkability is achieved, it is a property of the credential format,
-          <a data-link-type="dfn|abstract-op" href="#dfn-presentation-protocol" class="internalDFN" id="ref-for-dfn-presentation-protocol-28">presentation protocol</a>, and credential
-          <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-claims" id="ref-for-index-term-claims-4">claims</a> in use, as well as how the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-issuers" id="ref-for-index-term-issuers-14">issuer</a> and <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-holders" id="ref-for-index-term-holders-27">holder</a> issue
-          and present the credential. Because the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-38">user agent</a> cannot observe
-          the contents of an opaque <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-8">presentation response</a>, it cannot confirm that any such unlinkability property
-          holds, and therefore assumes a presentation may be linkable, both
-          across <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-39">verifiers</a> (verifier-verifier linkability) and back to the
-          <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-issuers" id="ref-for-index-term-issuers-15">issuer</a> (verifier-issuer linkability). It is recommended that
-          <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-39">user agents</a> account for this in their permission experience: for
-          example, by not implying that a presentation is anonymous or
-          unlinkable based solely on the requested <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-claims" id="ref-for-index-term-claims-5">claims</a>, by indicating
-          when presenting the requested information may enable tracking (see
-          <a href="#user-permission-and-transparency" data-matched-text="[[[#user-permission-and-transparency]]]" class="sec-ref"><bdi class="secno">11.6 </bdi>
-          User Permission and Transparency</a>), and, where appropriate to
-          the risk of the request, by applying higher friction and clear
-          messaging.
+          but it does not by itself make a <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-7">presentation response</a> unlinkable: where unlinkability is achieved, it is a
+          property of the credential format, <a data-link-type="dfn|abstract-op" href="#dfn-presentation-protocol" class="internalDFN" id="ref-for-dfn-presentation-protocol-28">presentation protocol</a>, and credential <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-claims" id="ref-for-index-term-claims-4">claims</a> in use, as well as how the
+          <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-issuers" id="ref-for-index-term-issuers-14">issuer</a> and <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-holders" id="ref-for-index-term-holders-27">holder</a> issue and present the credential. Because
+          the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-38">user agent</a> cannot observe the contents of an opaque <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-8">presentation response</a>, it cannot confirm that any such
+          unlinkability property holds, and therefore assumes a presentation
+          may be linkable, both across <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-39">verifiers</a> (verifier-verifier
+          linkability) and back to the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-issuers" id="ref-for-index-term-issuers-15">issuer</a> (verifier-issuer
+          linkability). It is recommended that <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-39">user agents</a> account for this
+          in their permission experience: for example, by not implying that a
+          presentation is anonymous or unlinkable based solely on the requested
+          <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-claims" id="ref-for-index-term-claims-5">claims</a>, by indicating when presenting the requested information
+          may enable tracking (see <a href="#user-permission-and-transparency" data-matched-text="[[[#user-permission-and-transparency]]]" class="sec-ref"><bdi class="secno">11.6 </bdi>
+          User Permission and Transparency</a>),
+          and, where appropriate to the risk of the request, by applying higher
+          friction and clear messaging.
         </p>
         <div class="issue" id="issue-container-number-279"><div class="issue-title marker" id="h-issue-2"><a href="https://github.com/w3c-fedid/digital-credentials/issues/279"><span class="issue-number">Issue 279</span></a><span class="issue-label">: Linkability and issuer involvement as a protocol requirement <a class="respec-gh-label" href="https://github.com/w3c-fedid/digital-credentials/issues/?q=is%3Aissue+is%3Aopen+label%3A%22privacy-tracker%22" style="background-color: rgb(212, 175, 55); color: rgb(0, 0, 0);" aria-label="GitHub label: privacy-tracker">privacy-tracker</a></span></div><p class="">
           Which level of unlinkability is the goal for this API? Can we
