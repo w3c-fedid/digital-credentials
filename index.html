@@ -184,7 +184,7 @@ ul.index code{color:inherit}
 #index-defined-here .print-only{display:initial}
 }
 </style>
-<meta name="revision" content="51113084eb1b29bc1e54397bf1e6f017b1dd261a">
+<meta name="revision" content="e6cc58a1b843c72891a8581fe6fc3ea1fb85de4b">
 <meta name="description" content="This document specifies an API enabling user agents to mediate the
         presentation and issuance of digital credentials, such as a
         driver's license, government-issued identification card, or
@@ -340,9 +340,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   "xref": {
     "profile": "web-platform"
   },
-  "gitRevision": "51113084eb1b29bc1e54397bf1e6f017b1dd261a",
-  "publishISODate": "2026-11-29T00:00:00.000Z",
-  "generatedSubtitle": "W3C Editor's Draft 29 November 2026"
+  "gitRevision": "e6cc58a1b843c72891a8581fe6fc3ea1fb85de4b",
+  "publishISODate": "2026-11-30T00:00:00.000Z",
+  "generatedSubtitle": "W3C Editor's Draft 30 November 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -350,7 +350,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <p class="logos"><a class="logo" href="https://www.w3.org/"><img crossorigin="" alt="W3C" height="48" src="https://www.w3.org/StyleSheets/TR/2021/logos/W3C" width="72">
   </a></p>
     <h1 id="title" class="title">Digital Credentials</h1> 
-    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-11-29">29 November 2026</time></p>
+    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-11-30">30 November 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -2469,7 +2469,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       </p>
       <dl>
         <dt>
-          <dfn data-noexport="" id="dfn-os-or-device-compromise" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;OS or Device Compromise&quot;, but nothing links to it. This is usually a spec bug!">OS or Device Compromise</dfn>
+          OS or Device Compromise
         </dt>
         <dd>
           An attacker who gains control over the user's operating system or
@@ -2479,7 +2479,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           hardware-backed keystores.
         </dd>
         <dt>
-          <dfn data-noexport="" id="dfn-malicious-credential-managers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;Malicious Credential Managers&quot;, but nothing links to it. This is usually a spec bug!">Malicious Credential Managers</dfn>
+          Malicious Credential Managers
         </dt>
         <dd>
           A user might install, or be coerced by institutional mandate or
@@ -2514,7 +2514,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           steer requests through the most secure path.
         </dd>
         <dt>
-          <dfn data-noexport="" id="dfn-presentation-linkability" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;Presentation Linkability&quot;, but nothing links to it. This is usually a spec bug!">Presentation Linkability</dfn>
+          Presentation Linkability
         </dt>
         <dd>
           A <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-11">verifier</a> correlates <a data-link-type="dfn|abstract-op" href="#dfn-presentation-response" class="internalDFN" id="ref-for-dfn-presentation-response-4">presentation responses</a> across contexts, alone or colluding with other
@@ -4280,8 +4280,6 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
     <span class="print-only">§4.</span></li><li>
       <a class="index-term" href="#dfn-issuance-response">Issuance response</a> 
     <span class="print-only">§4.</span></li><li>
-      <a class="index-term" href="#dfn-malicious-credential-managers">Malicious Credential Managers</a> 
-    <span class="print-only">§10.1.2</span></li><li>
       <a class="index-term" href="#dfn-malicious-payloads-to-the-underlying-platform">Malicious Payloads to the Underlying Platform</a> 
     <span class="print-only">§10.1.1</span></li><li>
       <a class="index-term" href="#cddl-key-digitalcredentials-setvirtualwalletbehavior-method"><code>method</code></a> 
@@ -4298,16 +4296,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
     <span class="print-only">§5.</span></li><li>
       <a class="index-term" href="#dom-digitalcredentialpresentationprotocol-org-iso-mdoc"><code>"org-iso-mdoc"</code></a> enum value for <code>DigitalCredentialPresentationProtocol</code>
     <span class="print-only">§5.</span></li><li>
-      <a class="index-term" href="#dfn-os-or-device-compromise">OS or Device Compromise</a> 
-    <span class="print-only">§10.1.2</span></li><li>
       <a class="index-term" href="#dfn-out-of-scope-threats">Out-of-scope threats</a> 
     <span class="print-only">§10.1.2</span></li><li>
       <a class="index-term" href="#cddl-key-digitalcredentials-setvirtualwalletbehavior-params"><code>params</code></a> 
     <span class="print-only">§14.1.2.1</span></li><li>
       <a class="index-term" href="#dfn-prepare-credential-requests">prepare credential requests</a> 
     <span class="print-only">§6.2</span></li><li>
-      <a class="index-term" href="#dfn-presentation-linkability">Presentation Linkability</a> 
-    <span class="print-only">§10.1.2</span></li><li>
       <a class="index-term" href="#dfn-presentation-protocol">Presentation protocol</a> 
     <span class="print-only">§4.</span></li><li>
       <a class="index-term" href="#dfn-presentation-request">Presentation request</a> 
@@ -6483,28 +6477,6 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <a href="#ref-for-dfn-out-of-scope-threats-2" title="§ 10.1.2 Out of Scope Threats">§ 10.1.2 Out of Scope Threats</a> 
     </li>
   </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-os-or-device-compromise" aria-label="Details for definition: OS or Device Compromise">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-os-or-device-compromise" aria-label="Permalink for definition: OS or Device Compromise. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-      <li>Not referenced in this document.</li>
-    </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-malicious-credential-managers" aria-label="Details for definition: Malicious Credential Managers">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-malicious-credential-managers" aria-label="Permalink for definition: Malicious Credential Managers. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-      <li>Not referenced in this document.</li>
-    </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-protocol-and-format-vulnerabilities" aria-label="Details for definition: Protocol and Format Vulnerabilities">
       <span class="caret"></span>
       <div>
@@ -6518,17 +6490,6 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <a href="#ref-for-dfn-protocol-and-format-vulnerabilities-1" title="§ 10.1.1 In-Scope Threats">§ 10.1.1 In-Scope Threats</a> 
     </li>
   </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-presentation-linkability" aria-label="Details for definition: Presentation Linkability">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-presentation-linkability" aria-label="Permalink for definition: Presentation Linkability. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-      <li>Not referenced in this document.</li>
-    </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-cddl-type-digitalcredentials-virtualwalletaction" aria-label="Details for definition: digitalCredentials.VirtualWalletAction">
       <span class="caret"></span>
       <div>
