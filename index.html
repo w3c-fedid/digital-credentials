@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
-<meta name="generator" content="ReSpec 37.6.1">
+<meta name="generator" content="ReSpec 37.7.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <style>
 span.example-title{text-transform:none}
@@ -40,15 +40,6 @@ a.idlEnumItem{color:#000;border-bottom:1px dotted #ccc;text-decoration:none}
 .extAttr{color:#666}
 .idlSectionComment{color:gray}
 .idlIncludes a{font-weight:700}
-.respec-button-copy-paste:focus{text-decoration:none;border-color:#51a7e8;outline:0;box-shadow:0 0 5px rgba(81,167,232,.5)}
-.respec-button-copy-paste:is(:focus:hover,.selected:focus){border-color:#51a7e8}
-.respec-button-copy-paste:is(:hover,:active,.zeroclipboard-is-hover,.zeroclipboard-is-active){text-decoration:none;background-color:#ddd;background-image:linear-gradient(#eee,#ddd);border-color:#ccc}
-.respec-button-copy-paste:is(:active,.selected,.zeroclipboard-is-active){background-color:#dcdcdc;background-image:none;border-color:#b5b5b5;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
-.respec-button-copy-paste.selected:hover{background-color:#cfcfcf}
-.respec-button-copy-paste:is(:disabled,:disabled:hover,.disabled,.disabled:hover){color:rgba(102,102,102,.5);cursor:default;background-color:rgba(229,229,229,.5);background-image:none;border-color:rgba(197,197,197,.5);box-shadow:none}
-@media print{
-.respec-button-copy-paste{visibility:hidden}
-}
 </style>
 <style>
 :root{--cddl-comment:#6a737d;--cddl-kw:#005a9c;--cddl-str:#032f62;--cddl-num:#005cc5;--cddl-op:#6f42c1;--cddl-ctrl:#d73a49;--cddl-occ:#e36209;--cddl-bytes:#22863a;--cddl-param:#e36209;--cddl-type-dfn:#c43a31;--cddl-key-dfn:#005a9c;--cddl-header-bg:var(--def-border, #8ccbf2);--cddl-header-color:#005a9c;--cddl-focus:#51a7e8}
@@ -76,9 +67,34 @@ pre.cddl .cddl-param{font-style:italic;color:var(--cddl-param)}
 pre.cddl a[data-link-type]{text-decoration:none;border-bottom:1px dotted currentColor}
 pre.cddl dfn{font-style:normal;font-weight:700}
 .cddlHeader a.self-link:focus-visible,pre.cddl a:focus-visible,pre.cddl dfn:focus-visible{outline:2px solid var(--cddl-focus);outline-offset:2px}
-.respec-button-copy-paste:focus-visible{outline:2px solid var(--cddl-focus);outline-offset:2px}
 pre.cddl dfn[data-dfn-type=cddl-type]{color:var(--cddl-type-dfn)}
 pre.cddl dfn[data-dfn-type=cddl-key]{color:var(--cddl-key-dfn)}
+</style>
+<style>
+.respec-button-copy-paste{position:absolute;height:28px;width:40px;cursor:pointer;background-image:linear-gradient(#fcfcfc,#eee);border:1px solid #90b8de;border-left:0;border-radius:0 0 3px 0;-webkit-user-select:none;user-select:none;-webkit-appearance:none;top:0;left:127px;display:none;place-items:center}
+.respec-button-copy-paste>svg{grid-area:1/1}
+.respec-button-copy-paste:focus{text-decoration:none;border-color:#51a7e8;outline:0;box-shadow:0 0 5px rgba(81,167,232,.5)}
+.respec-button-copy-paste:is(:focus:hover,.selected:focus){border-color:#51a7e8}
+.respec-button-copy-paste:is(:hover,:active,.zeroclipboard-is-hover,.zeroclipboard-is-active){text-decoration:none;background-color:#ddd;background-image:linear-gradient(#eee,#ddd);border-color:#ccc}
+.respec-button-copy-paste:is(:active,.selected,.zeroclipboard-is-active){background-color:#dcdcdc;background-image:none;border-color:#b5b5b5;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+.respec-button-copy-paste.selected:hover{background-color:#cfcfcf}
+.respec-button-copy-paste:is(:disabled,:disabled:hover,.disabled,.disabled:hover){color:rgba(102,102,102,.5);cursor:default;background-color:rgba(229,229,229,.5);background-image:none;border-color:rgba(197,197,197,.5);box-shadow:none}
+.respec-button-copy-paste:focus-visible{outline:2px solid #51a7e8;outline-offset:2px}
+.respec-copy-check{visibility:hidden;fill:#1a7f37}
+.respec-copy-sprite{position:absolute;width:0;height:0}
+.respec-button-copy-paste::after{content:attr(data-label);content:attr(data-label)/"";position:absolute;inset-inline-start:100%;top:50%;translate:0 -50%;margin-inline-start:.5em;padding:.4em .6em;border:1px solid transparent;border-radius:6px;background:#24292f;background:light-dark(#24292f,#e6e6e6);color:#fff;color:light-dark(#fff,#1c1c1c);font:normal .75rem/1 system-ui,sans-serif;inline-size:max-content;max-inline-size:14em;unicode-bidi:plaintext;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
+@media (max-width:30em){
+.respec-button-copy-paste::after{inset-inline-start:0;top:100%;translate:none;margin:.4em 0 0}
+}
+@media (min-width:30em){
+@supports (position-area:inline-end) and (anchor-scope:all){
+.respec-button-copy-paste{anchor-name:--respec-copy;anchor-scope:--respec-copy}
+.respec-button-copy-paste::after{position:fixed;position-anchor:--respec-copy;position-area:inline-end;position-try-fallbacks:inline-start,block-end span-inline-end,block-end span-inline-start;align-self:anchor-center;inset:auto;translate:none;margin:0 .5em}
+}
+}
+.respec-button-copy-paste[data-copy-state=copied] .respec-copy-check{visibility:visible}
+.respec-button-copy-paste[data-copy-state]::after{visibility:visible;opacity:1;transition:none}
+.respec-button-copy-paste[data-copy-state=copied]>svg:not(.respec-copy-check){visibility:hidden}
 </style>
 <style>
 dfn{cursor:pointer}
@@ -184,7 +200,7 @@ ul.index code{color:inherit}
 #index-defined-here .print-only{display:initial}
 }
 </style>
-<meta name="revision" content="e6cc58a1b843c72891a8581fe6fc3ea1fb85de4b">
+<meta name="revision" content="0245f5ce7fff3918dc6db0bf97cd758ff3c6ef2c">
 <meta name="description" content="This document specifies an API enabling user agents to mediate the
         presentation and issuance of digital credentials, such as a
         driver's license, government-issued identification card, or
@@ -340,9 +356,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   "xref": {
     "profile": "web-platform"
   },
-  "gitRevision": "e6cc58a1b843c72891a8581fe6fc3ea1fb85de4b",
-  "publishISODate": "2026-11-30T00:00:00.000Z",
-  "generatedSubtitle": "W3C Editor's Draft 30 November 2026"
+  "gitRevision": "0245f5ce7fff3918dc6db0bf97cd758ff3c6ef2c",
+  "publishISODate": "2026-12-01T00:00:00.000Z",
+  "generatedSubtitle": "W3C Editor's Draft 01 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -350,7 +366,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <p class="logos"><a class="logo" href="https://www.w3.org/"><img crossorigin="" alt="W3C" height="48" src="https://www.w3.org/StyleSheets/TR/2021/logos/W3C" width="72">
   </a></p>
     <h1 id="title" class="title">Digital Credentials</h1> 
-    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-11-30">30 November 2026</time></p>
+    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-12-01">01 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -884,7 +900,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         Similarly, when a site needs to <a data-link-type="dfn|abstract-op" data-lt="issuance" href="#dfn-issuance-request" class="internalDFN" id="ref-for-dfn-issuance-request-8">issue</a> a
         digital credential, the <a href="#DC-API" data-matched-text="[[[#DC-API|Digital Credentials API]]]">Digital Credentials API</a> mediates
         the issuance of a digital credential between the site, the user agent,
-        and the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-holders" id="ref-for-index-term-holders-2">holder</a>'s <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-2">credential manager</a>, via a <a data-link-type="dfn|abstract-op" href="#dfn-credential-manager-chooser" class="internalDFN" id="ref-for-dfn-credential-manager-chooser-1">credential manager chooser</a>.
+        and the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-holders" id="ref-for-index-term-holders-2">holder's</a> <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-2">credential manager</a>, via a <a data-link-type="dfn|abstract-op" href="#dfn-credential-manager-chooser" class="internalDFN" id="ref-for-dfn-credential-manager-chooser-1">credential manager chooser</a>.
       </p>
       </section><section id="issuing-a-digital-credential"><div class="header-wrapper"><h3 id="x2-4-issuing-a-digital-credential"><bdi class="secno">2.4 </bdi>
         Issuing a digital credential
@@ -1431,11 +1447,11 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           </li>
         </ol>
       </li>
-      <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-1">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-9">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-2">active promise</a> is <code>null</code>.
+      <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-1">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-9">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-2">active promise</a> is <code>null</code>.
       </li>
       <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-10">credential request coordinator</a> <a data-link-type="dfn|abstract-op" href="#dfn-interaction-states" class="internalDFN" id="ref-for-dfn-interaction-states-4">interaction state</a> to "<a data-link-type="dfn|abstract-op" href="#dfn-requesting" class="internalDFN" id="ref-for-dfn-requesting-1">requesting</a>".
       </li>
-      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-11">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-3">active promise</a> to <var>promise</var>.
+      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-11">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-3">active promise</a> to <var>promise</var>.
       </li>
       <li>Let <var>validatedRequests</var> be the result of <a data-link-type="dfn|abstract-op" href="#dfn-validate-credential-requests" class="internalDFN" id="ref-for-dfn-validate-credential-requests-1">validate credential requests</a> given <var>requests</var>. If that
       <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#dfn-throw" id="ref-for-index-term-throw-for-exception-2">throws</a> an <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#dfn-exception" id="ref-for-index-term-exception-2">exception</a> <var>error</var>, then:
@@ -1462,18 +1478,18 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
               are handled by <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#abstract-opdef-request-a-credential" id="ref-for-index-term-request-a-credential-1">request a <code>Credential</code></a> and <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#abstract-opdef-create-a-credential" id="ref-for-index-term-create-a-credential-1">create a <code>Credential</code></a> before this algorithm is invoked.
             </p></div>
           </li>
-          <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-12">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-abort-signal" class="internalDFN" id="ref-for-dfn-abort-signal-1">abort signal</a> to <var data-type="AbortSignal">signal</var>.
+          <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-12">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-abort-signal" class="internalDFN" id="ref-for-dfn-abort-signal-1">abort signal</a> to <var data-type="AbortSignal">signal</var>.
           </li>
           <li>Let <var>abortAlgorithm</var> be the following algorithm, closing over
           <var>promise</var> and <var data-type="AbortSignal">signal</var>:
             <ol>
-              <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-13">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-4">active promise</a> is not <var>promise</var>, return.
+              <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-13">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-4">active promise</a> is not <var>promise</var>, return.
               </li>
               <li><a data-link-type="dfn|abstract-op" href="#dfn-abort-the-credential-request" class="internalDFN" id="ref-for-dfn-abort-the-credential-request-1">Abort the credential request</a> given <var data-type="AbortSignal">signal</var>'s <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-abort-reason" id="ref-for-index-term-abort-reason-for-abortsignal-1">abort reason</a>.
               </li>
             </ol>
           </li>
-          <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-14">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-abort-algorithm" class="internalDFN" id="ref-for-dfn-abort-algorithm-1">abort algorithm</a> to <var>abortAlgorithm</var>.
+          <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-14">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-abort-algorithm" class="internalDFN" id="ref-for-dfn-abort-algorithm-1">abort algorithm</a> to <var>abortAlgorithm</var>.
           </li>
           <li><a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-add" id="ref-for-index-term-add-for-abortsignal-1">Add</a> <var>abortAlgorithm</var> to <var data-type="AbortSignal">signal</var>.
           </li>
@@ -1639,9 +1655,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       credential request</dfn> given a JavaScript value <var>error</var>:
     </p>
     <ol class="algorithm">
-      <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-15">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-5">active promise</a> is <code>null</code>, return.
+      <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-15">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-5">active promise</a> is <code>null</code>, return.
       </li>
-      <li>Let <var>activePromise</var> be the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-16">credential request coordinator</a>'s
+      <li>Let <var>activePromise</var> be the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-16">credential request coordinator's</a>
       <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-6">active promise</a>.
       </li>
       <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-17">credential request coordinator</a> is in the "<a data-link-type="dfn|abstract-op" href="#dfn-requesting" class="internalDFN" id="ref-for-dfn-requesting-2">requesting</a>" <a data-link-type="dfn|abstract-op" href="#dfn-interaction-states" class="internalDFN" id="ref-for-dfn-interaction-states-5">interaction state</a>:
@@ -1670,12 +1686,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       <a data-link-type="interface" data-lt="Promise" href="https://webidl.spec.whatwg.org/#idl-promise" id="ref-for-index-term-promise-interface-2"><code>Promise</code></a> <var data-type="Promise">promise</var>:
     </p>
     <ol class="algorithm">
-      <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-3">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-20">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-7">active promise</a> is <var data-type="Promise">promise</var>.
+      <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-3">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-20">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-7">active promise</a> is <var data-type="Promise">promise</var>.
       </li>
       <li><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task" id="ref-for-index-term-queue-a-global-task-2">Queue a global task</a> on the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source" id="ref-for-index-term-dom-manipulation-task-source-2">DOM manipulation task source</a> given
       <var data-type="Promise">promise</var>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global" id="ref-for-index-term-relevant-global-object-1">relevant global object</a> to perform the following steps:
         <ol>
-          <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-21">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-8">active promise</a> is not <var data-type="Promise">promise</var>, then return.
+          <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-21">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-8">active promise</a> is not <var data-type="Promise">promise</var>, then return.
           </li>
           <li><a data-link-type="dfn|abstract-op" href="#dfn-clear-the-abort-signal" class="internalDFN" id="ref-for-dfn-clear-the-abort-signal-1">Clear the abort signal</a>.
           </li>
@@ -1694,17 +1710,17 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       signal</dfn>:
     </p>
     <ol class="algorithm">
-      <li>Let <var>signal</var> be the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-22">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-abort-signal" class="internalDFN" id="ref-for-dfn-abort-signal-2">abort signal</a>.
+      <li>Let <var>signal</var> be the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-22">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-abort-signal" class="internalDFN" id="ref-for-dfn-abort-signal-2">abort signal</a>.
       </li>
-      <li>Let <var>abortAlgorithm</var> be the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-23">credential request coordinator</a>'s
+      <li>Let <var>abortAlgorithm</var> be the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-23">credential request coordinator's</a>
       <a data-link-type="dfn|abstract-op" href="#dfn-abort-algorithm" class="internalDFN" id="ref-for-dfn-abort-algorithm-2">abort algorithm</a>.
       </li>
       <li>If <var>signal</var> is not <code>null</code> and <var>abortAlgorithm</var> is not <code>null</code>,
       <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-remove" id="ref-for-index-term-remove-for-abortsignal-1">Remove</a> <var>abortAlgorithm</var> from <var>signal</var>.
       </li>
-      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-24">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-abort-signal" class="internalDFN" id="ref-for-dfn-abort-signal-3">abort signal</a> to <code>null</code>.
+      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-24">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-abort-signal" class="internalDFN" id="ref-for-dfn-abort-signal-3">abort signal</a> to <code>null</code>.
       </li>
-      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-25">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-abort-algorithm" class="internalDFN" id="ref-for-dfn-abort-algorithm-3">abort algorithm</a> to <code>null</code>.
+      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-25">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-abort-algorithm" class="internalDFN" id="ref-for-dfn-abort-algorithm-3">abort algorithm</a> to <code>null</code>.
       </li>
     </ol>
     </section><section id="return-to-idle"><div class="header-wrapper"><h3 id="x6-8-return-to-idle"><bdi class="secno">6.8 </bdi>
@@ -1715,9 +1731,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       idle</dfn>:
     </p>
     <ol class="algorithm">
-      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-26">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-9">active promise</a> to <code>null</code>.
+      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-26">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-9">active promise</a> to <code>null</code>.
       </li>
-      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-27">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-interaction-states" class="internalDFN" id="ref-for-dfn-interaction-states-7">interaction state</a> to "<a data-link-type="dfn|abstract-op" href="#dfn-idle" class="internalDFN" id="ref-for-dfn-idle-4">idle</a>".
+      <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-27">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-interaction-states" class="internalDFN" id="ref-for-dfn-interaction-states-7">interaction state</a> to "<a data-link-type="dfn|abstract-op" href="#dfn-idle" class="internalDFN" id="ref-for-dfn-idle-4">idle</a>".
       </li>
     </ol>
     </section><section id="initiate-the-credential-request"><div class="header-wrapper"><h3 id="x6-9-initiate-the-credential-request"><bdi class="secno">6.9 </bdi>
@@ -1734,7 +1750,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       <li>Let <var>topLevelDocument</var> be the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#nav-document" id="ref-for-index-term-active-document-for-navigable-1">active document</a> of the
       <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#nav-top" id="ref-for-index-term-top-level-traversable-for-navigable-1">top-level traversable</a> of <var>document</var>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#node-navigable" id="ref-for-index-term-node-navigable-1">node navigable</a>.
       </li>
-      <li>Let <var>topLevelOrigin</var> be <var>topLevelDocument</var>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-1">relevant settings object</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin" id="ref-for-index-term-origin-for-environment-settings-object-1">origin</a>.
+      <li>Let <var>topLevelOrigin</var> be <var>topLevelDocument</var>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-1">relevant settings object's</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin" id="ref-for-index-term-origin-for-environment-settings-object-1">origin</a>.
       </li>
       <li>Let <var>requestData</var> be a new <a data-link-type="dfn|abstract-op" href="#dfn-request-context" class="internalDFN" id="ref-for-dfn-request-context-1">request context</a> whose <a data-link-type="dfn|abstract-op" href="#dfn-requests" class="internalDFN" id="ref-for-dfn-requests-1">requests</a> is <var>validatedRequests</var>, <a data-link-type="dfn|abstract-op" href="#dfn-document-origin" class="internalDFN" id="ref-for-dfn-document-origin-3">document origin</a> is <var>documentOrigin</var>, and <a data-link-type="dfn|abstract-op" href="#dfn-top-level-origin" class="internalDFN" id="ref-for-dfn-top-level-origin-2">top-level origin</a> is
       <var>topLevelOrigin</var>.
@@ -1786,7 +1802,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             <div class="note" role="note" id="issue-container-generatedID-11"><div class="note-title marker" id="h-note-10"><span>Note</span></div><p class="">
               When the two origins differ, presenting only the <a data-link-type="dfn|abstract-op" href="#dfn-document-origin" class="internalDFN" id="ref-for-dfn-document-origin-7">document origin</a> can prevent the user from associating
               the request with the site they are visiting, as that origin is
-              typically not reflected in the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-20">user agent</a>'s address bar. When
+              typically not reflected in the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-20">user agent's</a> address bar. When
               the two origins differ, presenting only the <a data-link-type="dfn|abstract-op" href="#dfn-top-level-origin" class="internalDFN" id="ref-for-dfn-top-level-origin-7">top-level origin</a> can mislead the user about which party
               is requesting presentation or issuance of the <a data-link-type="dfn|abstract-op" href="#dfn-digital-credential" class="internalDFN" id="ref-for-dfn-digital-credential-22">digital credential</a>.
             </p></div>
@@ -1873,7 +1889,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
               <li><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task" id="ref-for-index-term-queue-a-global-task-3">Queue a global task</a> on the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source" id="ref-for-index-term-dom-manipulation-task-source-3">DOM manipulation task source</a> given <var>document</var>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global" id="ref-for-index-term-relevant-global-object-2">relevant global object</a> to perform
               the following steps:
                 <ol>
-                  <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-28">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-10">active promise</a> is not <var data-type="Promise">promise</var>, then
+                  <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-28">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-10">active promise</a> is not <var data-type="Promise">promise</var>, then
                   return.
                   </li>
                   <li>Let <var>parsedResponseDataOrError</var> be the result of <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#parse-a-json-string-to-a-javascript-value" id="ref-for-index-term-parse-a-json-string-to-a-javascript-value-1">parse a JSON string to a JavaScript value</a> given <var>responseData</var>.
@@ -1964,7 +1980,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <section id="extensions-to-credentialrequestoptions-dictionary"><div class="header-wrapper"><h3 id="x7-1-extensions-to-credentialrequestoptions-dictionary"><bdi class="secno">7.1 </bdi>
       Extensions to <code>CredentialRequestOptions</code> dictionary
     </h3><a class="self-link" href="#extensions-to-credentialrequestoptions-dictionary" aria-label="Permalink for Section 7.1"></a></div>
-    <pre class="idl def" id="webidl-1336694341"><span class="idlHeader"><a class="self-link" href="#webidl-1336694341">WebIDL</a></span><code><span data-idl="" class="idlDictionary" id="idl-def-credentialrequestoptions-partial-1" data-title="CredentialRequestOptions">partial dictionary <a data-idl="partial" data-link-type="dictionary" data-title="CredentialRequestOptions" class="idlID" data-dfn-for="CredentialRequestOptions" href="https://www.w3.org/TR/credential-management-1/#dictdef-credentialrequestoptions" id="ref-for-index-term-credentialrequestoptions-1">CredentialRequestOptions</a> {<span data-idl="" class="idlMember" id="idl-def-credentialrequestoptions-digital" data-title="digital" data-dfn-for="CredentialRequestOptions"><span class="idlType">
+    <pre class="idl def" id="webidl-1336694341"><span class="idlHeader"><a class="self-link" href="#webidl-1336694341">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlDictionary" id="idl-def-credentialrequestoptions-partial-1" data-title="CredentialRequestOptions">partial dictionary <a data-idl="partial" data-link-type="dictionary" data-title="CredentialRequestOptions" class="idlID" data-dfn-for="CredentialRequestOptions" href="https://www.w3.org/TR/credential-management-1/#dictdef-credentialrequestoptions" id="ref-for-index-term-credentialrequestoptions-1">CredentialRequestOptions</a> {<span data-idl="" class="idlMember" id="idl-def-credentialrequestoptions-digital" data-title="digital" data-dfn-for="CredentialRequestOptions"><span class="idlType">
   <a data-link-type="idl" href="#dom-digitalcredentialrequestoptions" class="internalDFN" id="ref-for-dom-digitalcredentialrequestoptions-1"><code>DigitalCredentialRequestOptions</code></a></span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-credentialrequestoptions-digital" id="ref-for-dom-credentialrequestoptions-digital-1"><code>digital</code></a>;</span>
 };</span></code></pre>
     <section id="the-digital-member"><div class="header-wrapper"><h4 id="x7-1-1-the-digital-member"><bdi class="secno">7.1.1 </bdi>
@@ -1977,7 +1998,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     </section></section><section id="the-digitalcredentialrequestoptions-dictionary"><div class="header-wrapper"><h3 id="x7-2-the-digitalcredentialrequestoptions-dictionary"><bdi class="secno">7.2 </bdi>
       The <code>DigitalCredentialRequestOptions</code> dictionary
     </h3><a class="self-link" href="#the-digitalcredentialrequestoptions-dictionary" aria-label="Permalink for Section 7.2"></a></div>
-    <pre class="idl def" id="webidl-1036266394"><span class="idlHeader"><a class="self-link" href="#webidl-1036266394">WebIDL</a></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialrequestoptions" data-title="DigitalCredentialRequestOptions">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialrequestoptions" data-idl="dictionary" data-title="DigitalCredentialRequestOptions" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialRequestOptions</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialrequestoptions-requests" data-title="requests" data-dfn-for="DigitalCredentialRequestOptions">
+    <pre class="idl def" id="webidl-1036266394"><span class="idlHeader"><a class="self-link" href="#webidl-1036266394">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialrequestoptions" data-title="DigitalCredentialRequestOptions">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialrequestoptions" data-idl="dictionary" data-title="DigitalCredentialRequestOptions" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialRequestOptions</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialrequestoptions-requests" data-title="requests" data-dfn-for="DigitalCredentialRequestOptions">
   required<span class="idlType"> <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#idl-sequence" id="ref-for-index-term-sequence-3">sequence</a>&lt;<a data-link-type="idl" href="#dom-digitalcredentialgetrequest" class="internalDFN" id="ref-for-dom-digitalcredentialgetrequest-7"><code>DigitalCredentialGetRequest</code></a>&gt;</span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-digitalcredentialrequestoptions-requests" id="ref-for-dom-digitalcredentialrequestoptions-requests-1"><code>requests</code></a>;</span>
 };</span></code></pre>
     <section id="the-requests-member"><div class="header-wrapper"><h4 id="x7-2-1-the-requests-member"><bdi class="secno">7.2.1 </bdi>
@@ -1995,7 +2021,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       The <a data-link-type="idl" data-lt="DigitalCredentialGetRequest" href="#dom-digitalcredentialgetrequest" class="internalDFN" id="ref-for-dom-digitalcredentialgetrequest-8"><code>DigitalCredentialGetRequest</code></a> dictionary represents a <a data-link-type="dfn|abstract-op" href="#dfn-presentation-request" class="internalDFN" id="ref-for-dfn-presentation-request-18">presentation request</a>. It is used to specify an <a data-link-type="dfn|abstract-op" href="#dfn-presentation-protocol" class="internalDFN" id="ref-for-dfn-presentation-protocol-16">presentation protocol</a> and some <a data-link-type="dfn|abstract-op" href="#dfn-presentation-request-data" class="internalDFN" id="ref-for-dfn-presentation-request-data-6">presentation request data</a>, which the user agent <em class="rfc2119">MAY</em> match
       against a <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-17">credential manager</a>, such as a digital wallet.
     </p>
-    <pre class="idl def" id="webidl-1753533423"><span class="idlHeader"><a class="self-link" href="#webidl-1753533423">WebIDL</a></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialgetrequest" data-title="DigitalCredentialGetRequest">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialgetrequest" data-idl="dictionary" data-title="DigitalCredentialGetRequest" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialGetRequest</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialgetrequest-protocol" data-title="protocol" data-dfn-for="DigitalCredentialGetRequest">
+    <pre class="idl def" id="webidl-1753533423"><span class="idlHeader"><a class="self-link" href="#webidl-1753533423">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialgetrequest" data-title="DigitalCredentialGetRequest">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialgetrequest" data-idl="dictionary" data-title="DigitalCredentialGetRequest" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialGetRequest</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialgetrequest-protocol" data-title="protocol" data-dfn-for="DigitalCredentialGetRequest">
   required<span class="idlType"> <a data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString" id="ref-for-index-term-domstring-interface-1">DOMString</a></span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-digitalcredentialgetrequest-protocol" id="ref-for-dom-digitalcredentialgetrequest-protocol-2"><code>protocol</code></a>;</span><span data-idl="" class="idlMember" id="idl-def-digitalcredentialgetrequest-data" data-title="data" data-dfn-for="DigitalCredentialGetRequest">
   required<span class="idlType"> <a data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-object" id="ref-for-index-term-object-type-1">object</a></span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-digitalcredentialgetrequest-data" id="ref-for-dom-digitalcredentialgetrequest-data-2"><code>data</code></a>;</span>
 };</span></code></pre>
@@ -2022,7 +2053,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     </section></section><section id="extensions-to-credentialcreationoptions-dictionary"><div class="header-wrapper"><h3 id="x7-4-extensions-to-credentialcreationoptions-dictionary"><bdi class="secno">7.4 </bdi>
       Extensions to <code>CredentialCreationOptions</code> dictionary
     </h3><a class="self-link" href="#extensions-to-credentialcreationoptions-dictionary" aria-label="Permalink for Section 7.4"></a></div>
-    <pre class="idl def" id="webidl-1126267341"><span class="idlHeader"><a class="self-link" href="#webidl-1126267341">WebIDL</a></span><code><span data-idl="" class="idlDictionary" id="idl-def-credentialcreationoptions-partial-1" data-title="CredentialCreationOptions">partial dictionary <a data-idl="partial" data-link-type="dictionary" data-title="CredentialCreationOptions" class="idlID" data-dfn-for="CredentialCreationOptions" href="https://www.w3.org/TR/credential-management-1/#dictdef-credentialcreationoptions" id="ref-for-index-term-credentialcreationoptions-1">CredentialCreationOptions</a> {<span data-idl="" class="idlMember" id="idl-def-credentialcreationoptions-digital" data-title="digital" data-dfn-for="CredentialCreationOptions"><span class="idlType">
+    <pre class="idl def" id="webidl-1126267341"><span class="idlHeader"><a class="self-link" href="#webidl-1126267341">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlDictionary" id="idl-def-credentialcreationoptions-partial-1" data-title="CredentialCreationOptions">partial dictionary <a data-idl="partial" data-link-type="dictionary" data-title="CredentialCreationOptions" class="idlID" data-dfn-for="CredentialCreationOptions" href="https://www.w3.org/TR/credential-management-1/#dictdef-credentialcreationoptions" id="ref-for-index-term-credentialcreationoptions-1">CredentialCreationOptions</a> {<span data-idl="" class="idlMember" id="idl-def-credentialcreationoptions-digital" data-title="digital" data-dfn-for="CredentialCreationOptions"><span class="idlType">
   <a data-link-type="idl" href="#dom-digitalcredentialcreationoptions" class="internalDFN" id="ref-for-dom-digitalcredentialcreationoptions-1"><code>DigitalCredentialCreationOptions</code></a></span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-credentialcreationoptions-digital" id="ref-for-dom-credentialcreationoptions-digital-1"><code>digital</code></a>;</span>
 };</span></code></pre>
     <section id="the-digital-member-0"><div class="header-wrapper"><h4 id="x7-4-1-the-digital-member"><bdi class="secno">7.4.1 </bdi>
@@ -2035,7 +2071,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     </section></section><section id="the-digitalcredentialcreationoptions-dictionary"><div class="header-wrapper"><h3 id="x7-5-the-digitalcredentialcreationoptions-dictionary"><bdi class="secno">7.5 </bdi>
       The <code>DigitalCredentialCreationOptions</code> dictionary
     </h3><a class="self-link" href="#the-digitalcredentialcreationoptions-dictionary" aria-label="Permalink for Section 7.5"></a></div>
-    <pre class="idl def" id="webidl-185698318"><span class="idlHeader"><a class="self-link" href="#webidl-185698318">WebIDL</a></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialcreationoptions" data-title="DigitalCredentialCreationOptions">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialcreationoptions" data-idl="dictionary" data-title="DigitalCredentialCreationOptions" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialCreationOptions</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialcreationoptions-requests" data-title="requests" data-dfn-for="DigitalCredentialCreationOptions">
+    <pre class="idl def" id="webidl-185698318"><span class="idlHeader"><a class="self-link" href="#webidl-185698318">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialcreationoptions" data-title="DigitalCredentialCreationOptions">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialcreationoptions" data-idl="dictionary" data-title="DigitalCredentialCreationOptions" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialCreationOptions</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialcreationoptions-requests" data-title="requests" data-dfn-for="DigitalCredentialCreationOptions">
   required<span class="idlType"> <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#idl-sequence" id="ref-for-index-term-sequence-4">sequence</a>&lt;<a data-link-type="idl" href="#dom-digitalcredentialcreaterequest" class="internalDFN" id="ref-for-dom-digitalcredentialcreaterequest-7"><code>DigitalCredentialCreateRequest</code></a>&gt;</span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-digitalcredentialcreationoptions-requests" id="ref-for-dom-digitalcredentialcreationoptions-requests-1"><code>requests</code></a>;</span>
 };</span></code></pre>
     <section id="the-requests-member-0"><div class="header-wrapper"><h4 id="x7-5-1-the-requests-member"><bdi class="secno">7.5.1 </bdi>
@@ -2053,7 +2094,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       The <a data-link-type="idl" data-lt="DigitalCredentialCreateRequest" href="#dom-digitalcredentialcreaterequest" class="internalDFN" id="ref-for-dom-digitalcredentialcreaterequest-8"><code>DigitalCredentialCreateRequest</code></a> dictionary represents an <a data-link-type="dfn|abstract-op" href="#dfn-issuance-request" class="internalDFN" id="ref-for-dfn-issuance-request-20">issuance request</a>. It is used to specify an <a data-link-type="dfn|abstract-op" href="#dfn-issuance-protocol" class="internalDFN" id="ref-for-dfn-issuance-protocol-15">issuance protocol</a> and some <a data-link-type="dfn|abstract-op" href="#dfn-issuance-request-data" class="internalDFN" id="ref-for-dfn-issuance-request-data-6">issuance request data</a>, to communicate the issuance request between the
       <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-issuers" id="ref-for-index-term-issuers-8">issuer</a> and the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-holders" id="ref-for-index-term-holders-20">holder</a>.
     </p>
-    <pre class="idl def" id="webidl-1732532479"><span class="idlHeader"><a class="self-link" href="#webidl-1732532479">WebIDL</a></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialcreaterequest" data-title="DigitalCredentialCreateRequest">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialcreaterequest" data-idl="dictionary" data-title="DigitalCredentialCreateRequest" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialCreateRequest</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialcreaterequest-protocol" data-title="protocol" data-dfn-for="DigitalCredentialCreateRequest">
+    <pre class="idl def" id="webidl-1732532479"><span class="idlHeader"><a class="self-link" href="#webidl-1732532479">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlDictionary" id="idl-def-digitalcredentialcreaterequest" data-title="DigitalCredentialCreateRequest">dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-digitalcredentialcreaterequest" data-idl="dictionary" data-title="DigitalCredentialCreateRequest" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialCreateRequest</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-digitalcredentialcreaterequest-protocol" data-title="protocol" data-dfn-for="DigitalCredentialCreateRequest">
   required<span class="idlType"> <a data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString" id="ref-for-index-term-domstring-interface-2">DOMString</a></span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-digitalcredentialcreaterequest-protocol" id="ref-for-dom-digitalcredentialcreaterequest-protocol-2"><code>protocol</code></a>;</span><span data-idl="" class="idlMember" id="idl-def-digitalcredentialcreaterequest-data" data-title="data" data-dfn-for="DigitalCredentialCreateRequest">
   required<span class="idlType"> <a data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-object" id="ref-for-index-term-object-type-2">object</a></span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-digitalcredentialcreaterequest-data" id="ref-for-dom-digitalcredentialcreaterequest-data-2"><code>data</code></a>;</span>
 };</span></code></pre>
@@ -2094,7 +2140,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       the actual value of the <a data-link-type="dict-member" href="https://www.w3.org/TR/credential-management-1/#dom-credentialrequestoptions-mediation" id="ref-for-index-term-mediation-for-credentialrequestoptions-1"><code>mediation</code></a> and
       <a data-link-type="dict-member" href="https://www.w3.org/TR/credential-management-1/#dom-credentialcreationoptions-mediation" id="ref-for-index-term-mediation-for-credentialcreationoptions-1"><code>mediation</code></a> members.
     </p>
-    <pre class="idl def" id="webidl-245360792"><span class="idlHeader"><a class="self-link" href="#webidl-245360792">WebIDL</a></span><code><span data-idl="" class="idlTypedef" id="idl-def-digitalcredentialprotocol" data-title="DigitalCredentialProtocol">typedef<span class="idlType"> (<a data-link-type="idl" href="#dom-digitalcredentialpresentationprotocol" class="internalDFN" id="ref-for-dom-digitalcredentialpresentationprotocol-4"><code>DigitalCredentialPresentationProtocol</code></a> or <a data-link-type="idl" href="#dom-digitalcredentialissuanceprotocol" class="internalDFN" id="ref-for-dom-digitalcredentialissuanceprotocol-4"><code>DigitalCredentialIssuanceProtocol</code></a>)</span> <dfn data-export="" data-dfn-type="typedef" id="dom-digitalcredentialprotocol" data-idl="typedef" data-title="DigitalCredentialProtocol" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialProtocol</code></dfn>;</span><span data-idl="" class="idlInterface" id="idl-def-digitalcredential" data-title="DigitalCredential">
+    <pre class="idl def" id="webidl-245360792"><span class="idlHeader"><a class="self-link" href="#webidl-245360792">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlTypedef" id="idl-def-digitalcredentialprotocol" data-title="DigitalCredentialProtocol">typedef<span class="idlType"> (<a data-link-type="idl" href="#dom-digitalcredentialpresentationprotocol" class="internalDFN" id="ref-for-dom-digitalcredentialpresentationprotocol-4"><code>DigitalCredentialPresentationProtocol</code></a> or <a data-link-type="idl" href="#dom-digitalcredentialissuanceprotocol" class="internalDFN" id="ref-for-dom-digitalcredentialissuanceprotocol-4"><code>DigitalCredentialIssuanceProtocol</code></a>)</span> <dfn data-export="" data-dfn-type="typedef" id="dom-digitalcredentialprotocol" data-idl="typedef" data-title="DigitalCredentialProtocol" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialProtocol</code></dfn>;</span><span data-idl="" class="idlInterface" id="idl-def-digitalcredential" data-title="DigitalCredential">
 
 [<span class="extAttr"><a data-link-type="extended-attribute" href="https://webidl.spec.whatwg.org/#Exposed" id="ref-for-index-term-exposed-extended-attribute-1">Exposed</a>=Window</span>, <span class="extAttr"><a data-link-type="extended-attribute" href="https://webidl.spec.whatwg.org/#SecureContext" id="ref-for-index-term-securecontext-extended-attribute-1">SecureContext</a></span>]
 interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-digitalcredential" id="ref-for-dom-digitalcredential-9"><code>DigitalCredential</code></a> : <span class="idlSuperclass"><a data-link-type="interface" href="https://www.w3.org/TR/credential-management-1/#credential" id="ref-for-index-term-credential-interface-1">Credential</a></span> {<span data-idl="" class="idlMethod" id="idl-def-digitalcredential-tojson" data-title="toJSON" data-dfn-for="DigitalCredential">
@@ -2189,11 +2240,11 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       </dt>
       <dd>
         An <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#concept-origin" id="ref-for-index-term-origin-4">origin</a>; the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#concept-origin" id="ref-for-index-term-origin-5">origin</a> in which the request was made, that is,
-        the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-2">relevant settings object</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin" id="ref-for-index-term-origin-for-environment-settings-object-2">origin</a> passed by <cite><a data-matched-text="[[[credential-management]]]" href="https://www.w3.org/TR/credential-management-1/">Credential Management Level 1</a></cite> to the internal
+        the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-2">relevant settings object's</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin" id="ref-for-index-term-origin-for-environment-settings-object-2">origin</a> passed by <cite><a data-matched-text="[[[credential-management]]]" href="https://www.w3.org/TR/credential-management-1/">Credential Management Level 1</a></cite> to the internal
         methods in <a href="#credential-management-integration" data-matched-text="[[[#credential-management-integration]]]" class="sec-ref"><bdi class="secno">8. </bdi>
       Integration with <cite><span>Credential Management Level 1</span></cite></a>. When the request
         is made from a <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-2">Document</a> embedded in a cross-origin context, this is
-        the embedded <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-3">Document</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#concept-origin" id="ref-for-index-term-origin-6">origin</a> and not the <a data-link-type="dfn|abstract-op" href="#dfn-top-level-origin" class="internalDFN" id="ref-for-dfn-top-level-origin-8">top-level origin</a>.
+        the embedded <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-3">Document's</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#concept-origin" id="ref-for-index-term-origin-6">origin</a> and not the <a data-link-type="dfn|abstract-op" href="#dfn-top-level-origin" class="internalDFN" id="ref-for-dfn-top-level-origin-8">top-level origin</a>.
       </dd>
       <dt>
         <dfn data-dfn-for="request context" id="dfn-top-level-origin" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">top-level origin</dfn>
@@ -2212,7 +2263,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       This enumeration's values correspond to the supported <a data-link-type="dfn|abstract-op" href="#dfn-presentation-protocol" class="internalDFN" id="ref-for-dfn-presentation-protocol-21">presentation protocols</a> listed in <a href="#protocols" data-matched-text="[[[#protocols]]]" class="sec-ref"><bdi class="secno">5. </bdi>
       Protocols</a>.
     </p>
-    <pre class="idl def" id="webidl-1346526641"><span class="idlHeader"><a class="self-link" href="#webidl-1346526641">WebIDL</a></span><code><span data-idl="" class="idlEnum" id="idl-def-digitalcredentialpresentationprotocol" data-title="DigitalCredentialPresentationProtocol">enum <dfn data-export="" data-dfn-type="enum" id="dom-digitalcredentialpresentationprotocol" data-idl="enum" data-title="DigitalCredentialPresentationProtocol" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialPresentationProtocol</code></dfn> {
+    <pre class="idl def" id="webidl-1346526641"><span class="idlHeader"><a class="self-link" href="#webidl-1346526641">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlEnum" id="idl-def-digitalcredentialpresentationprotocol" data-title="DigitalCredentialPresentationProtocol">enum <dfn data-export="" data-dfn-type="enum" id="dom-digitalcredentialpresentationprotocol" data-idl="enum" data-title="DigitalCredentialPresentationProtocol" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialPresentationProtocol</code></dfn> {
   <span class="idlEnumItem">"<a class="internalDFN" data-link-type="enum-value" href="#dom-digitalcredentialpresentationprotocol-openid4vp-v1-unsigned" id="ref-for-dom-digitalcredentialpresentationprotocol-openid4vp-v1-unsigned-1"><code>openid4vp-v1-unsigned</code></a>"</span>,
   <span class="idlEnumItem">"<a class="internalDFN" data-link-type="enum-value" href="#dom-digitalcredentialpresentationprotocol-openid4vp-v1-signed" id="ref-for-dom-digitalcredentialpresentationprotocol-openid4vp-v1-signed-1"><code>openid4vp-v1-signed</code></a>"</span>,
   <span class="idlEnumItem">"<a class="internalDFN" data-link-type="enum-value" href="#dom-digitalcredentialpresentationprotocol-openid4vp-v1-multisigned" id="ref-for-dom-digitalcredentialpresentationprotocol-openid4vp-v1-multisigned-1"><code>openid4vp-v1-multisigned</code></a>"</span>,
@@ -2225,7 +2281,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       This enumeration's values correspond to the supported <a data-link-type="dfn|abstract-op" href="#dfn-issuance-protocol" class="internalDFN" id="ref-for-dfn-issuance-protocol-20">issuance protocols</a> listed in <a href="#protocols" data-matched-text="[[[#protocols]]]" class="sec-ref"><bdi class="secno">5. </bdi>
       Protocols</a>.
     </p>
-    <pre class="idl def" id="webidl-1572165639"><span class="idlHeader"><a class="self-link" href="#webidl-1572165639">WebIDL</a></span><code><span data-idl="" class="idlEnum" id="idl-def-digitalcredentialissuanceprotocol" data-title="DigitalCredentialIssuanceProtocol">enum <dfn data-export="" data-dfn-type="enum" id="dom-digitalcredentialissuanceprotocol" data-idl="enum" data-title="DigitalCredentialIssuanceProtocol" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialIssuanceProtocol</code></dfn> {
+    <pre class="idl def" id="webidl-1572165639"><span class="idlHeader"><a class="self-link" href="#webidl-1572165639">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlEnum" id="idl-def-digitalcredentialissuanceprotocol" data-title="DigitalCredentialIssuanceProtocol">enum <dfn data-export="" data-dfn-type="enum" id="dom-digitalcredentialissuanceprotocol" data-idl="enum" data-title="DigitalCredentialIssuanceProtocol" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>DigitalCredentialIssuanceProtocol</code></dfn> {
   <span class="idlEnumItem">"<a class="internalDFN" data-link-type="enum-value" href="#dom-digitalcredentialissuanceprotocol-openid4vci-v1" id="ref-for-dom-digitalcredentialissuanceprotocol-openid4vci-v1-1"><code>openid4vci-v1</code></a>"</span>,
 };</span></code></pre>
     </section></section></section><section id="integration-with-credential-management-level-1"><div class="header-wrapper"><h2 id="credential-management-integration"><bdi class="secno">8. </bdi>
@@ -2256,7 +2317,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <li>Let <var>signal</var> be <var>options</var>'s <a data-link-type="dict-member" href="https://www.w3.org/TR/credential-management-1/#dom-credentialrequestoptions-signal" id="ref-for-index-term-signal-for-credentialrequestoptions-1"><code>signal</code></a>, if
       present.
       </li>
-      <li>Let <var>global</var> be <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#this" id="ref-for-index-term-this-1">this</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global" id="ref-for-index-term-relevant-global-object-3">relevant global object</a>.
+      <li>Let <var>global</var> be <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#this" id="ref-for-index-term-this-1">this's</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global" id="ref-for-index-term-relevant-global-object-3">relevant global object</a>.
       </li>
       <li>Return the result of <a data-link-type="dfn|abstract-op" href="#dfn-prepare-credential-requests" class="internalDFN" id="ref-for-dfn-prepare-credential-requests-2">prepare credential requests</a> given <var>global</var>, <var>origin</var>, <var>requests</var>, and <var>signal</var>.
       </li>
@@ -2292,7 +2353,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <li>Let <var>signal</var> be <var>options</var>'s <a data-link-type="dict-member" href="https://www.w3.org/TR/credential-management-1/#dom-credentialcreationoptions-signal" id="ref-for-index-term-signal-for-credentialcreationoptions-1"><code>signal</code></a>, if
       present.
       </li>
-      <li>Let <var>global</var> be <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#this" id="ref-for-index-term-this-2">this</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global" id="ref-for-index-term-relevant-global-object-4">relevant global object</a>.
+      <li>Let <var>global</var> be <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#this" id="ref-for-index-term-this-2">this's</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global" id="ref-for-index-term-relevant-global-object-4">relevant global object</a>.
       </li>
       <li>Return the result of <a data-link-type="dfn|abstract-op" href="#dfn-prepare-credential-requests" class="internalDFN" id="ref-for-dfn-prepare-credential-requests-3">prepare credential requests</a> given <var>global</var>, <var>origin</var>, <var>requests</var>, and <var>signal</var>.
       </li>
@@ -2586,7 +2647,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <p>
         This mitigates <a data-link-type="dfn|abstract-op" href="#dfn-unauthorized-cross-origin-access" class="internalDFN" id="ref-for-dfn-unauthorized-cross-origin-access-1">Unauthorized Cross-Origin Access</a>: the party that is
         shown to the user, and that is requesting presentation or issuance of
-        the <a data-link-type="dfn|abstract-op" href="#dfn-digital-credential" class="internalDFN" id="ref-for-dfn-digital-credential-34">digital credential</a>, reflects the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-28">user agent</a>'s own
+        the <a data-link-type="dfn|abstract-op" href="#dfn-digital-credential" class="internalDFN" id="ref-for-dfn-digital-credential-34">digital credential</a>, reflects the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-28">user agent's</a> own
         determination of who is asking, rather than a value the requesting
         content can choose.
       </p>
@@ -2950,7 +3011,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           Because of this spectrum of preferences and use cases, it can be
           difficult for a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-34">user agent</a> to discern whether a user means to
           expose their personal information or is being tricked into doing so.
-          It is thus the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-35">user agent</a>'s responsibility to ensure that every
+          It is thus the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-35">user agent's</a> responsibility to ensure that every
           user understands what data they are sharing and who will participate
           in the exchange of information, before the exchange begins.
         </p>
@@ -2964,7 +3025,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           Because the Digital Credentials API sits at the center of an exchange
           that involves multiple independent parties, the <a data-link-type="dfn|abstract-op" href="#dfn-presentation-protocol" class="internalDFN" id="ref-for-dfn-presentation-protocol-27">presentation protocol</a> and credential format used by
           these parties for exchanging user information are crucial to the
-          <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-36">user agent</a>'s goal of protecting user privacy.
+          <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-36">user agent's</a> goal of protecting user privacy.
         </p>
         <section id="presentation-protocol-considerations-for-user-privacy"><div class="header-wrapper"><h4 id="x11-3-1-presentation-protocol-considerations-for-user-privacy"><bdi class="secno">11.3.1 </bdi>
           Presentation Protocol Considerations for User Privacy
@@ -3116,7 +3177,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           to request specific attributes or credentials. This is particularly
           useful when exchanging sensitive data, such as from government-issued
           credentials. Verifier authorization can limit unnecessary or abusive
-          credential requests, and ensure that a <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-43">verifier</a>'s access is
+          credential requests, and ensure that a <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-43">verifier's</a> access is
           restricted to the specific credential attributes it registered for.
         </p>
         <p>
@@ -3188,7 +3249,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         </p>
         <ul>
           <li>Ideally, <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-48">verifiers</a> would self-regulate their requests for
-          credentials. However, from a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-45">user agent</a>'s perspective,
+          credentials. However, from a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-45">user agent's</a> perspective,
           <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-49">verifiers</a> are potential attackers, and might not consider the
           user's best interest in their designs. The Digital Credentials API
           operates from an assumption that all <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-50">verifiers</a> might have
@@ -3225,7 +3286,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         </p>
         <p>
           A key component of risk mitigation and ensuring user control that
-          applies to both types of credentials is the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-49">user agent</a>'s ability
+          applies to both types of credentials is the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-49">user agent's</a> ability
           to inspect the credential request metadata and make decisions or UI
           presentation based on it. This specification ensures this <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-50">user agent</a> access through protocol requirements to transmit requests
           unencrypted and include relevant information (see <a href="#protocols" data-matched-text="[[[#protocols]]]" class="sec-ref"><bdi class="secno">5. </bdi>
@@ -3471,10 +3532,10 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         </p>
         <p>
           This attack might be harder for third-party attackers (such as
-          scripts embedded on the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-60">verifier</a>'s pages but not actively
+          scripts embedded on the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-60">verifier's</a> pages but not actively
           collaborating with them for the purpose of tracking) because response
           encryption is mandatory and responses should be decrypted on the
-          <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-61">verifier</a>'s server. The <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-62">verifier</a> could thus ensure not to
+          <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-61">verifier's</a> server. The <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-62">verifier</a> could thus ensure not to
           reflect back decrypted information to client-side JavaScript. Not all
           <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-63">verifiers</a> will choose to do so, however.
         </p>
@@ -3657,7 +3718,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           <li>Any evaluations and attestations of this information, if
           available.
           </li>
-          <li>Assertions of the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-73">verifier</a>'s legitimacy and registration for
+          <li>Assertions of the <a data-link-type="dfn" href="https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifier" id="ref-for-index-term-verifiers-73">verifier's</a> legitimacy and registration for
           accessing the credential, such as <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/main/docs/annexes/annex-2/annex-2-high-level-requirements.md#a2327-topic-27---registration-of-pid-providers-providers-of-qeaas-pub-eaas-and-non-qualified-eaas-and-relying-parties">
             EUDI access and registration certificates</a>.
           </li>
@@ -3913,7 +3974,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <section id="types"><div class="header-wrapper"><h4 id="x14-1-1-types"><bdi class="secno">14.1.1 </bdi>
         Types
       </h4><a class="self-link" href="#types" aria-label="Permalink for Section 14.1.1"></a></div>
-      <pre class="cddl def highlight" data-cddl-module="remote-cddl" id="cddl-block-1238149299"><span class="cddlHeader"><a class="self-link" href="#cddl-block-1238149299">CDDL</a></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentials-virtualwalletaction" data-export="" tabindex="0" aria-haspopup="dialog">digitalCredentials.VirtualWalletAction</dfn> <span class="cddl-op">=</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-decline" data-export="" tabindex="0" aria-haspopup="dialog">"decline"</dfn> <span class="cddl-op">/</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-respond" data-export="" tabindex="0" aria-haspopup="dialog">"respond"</dfn> <span class="cddl-op">/</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-wait" data-export="" tabindex="0" aria-haspopup="dialog">"wait"</dfn> <span class="cddl-op">/</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-clear" data-export="" tabindex="0" aria-haspopup="dialog">"clear"</dfn>
+      <pre class="cddl def highlight" data-cddl-module="remote-cddl" id="cddl-block-1238149299"><span class="cddlHeader"><a class="self-link" href="#cddl-block-1238149299">CDDL</a><button type="button" class="respec-button-copy-paste" title="Copy to clipboard" aria-label="Copy to clipboard" data-copy-ignore=".cddlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentials-virtualwalletaction" data-export="" tabindex="0" aria-haspopup="dialog">digitalCredentials.VirtualWalletAction</dfn> <span class="cddl-op">=</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-decline" data-export="" tabindex="0" aria-haspopup="dialog">"decline"</dfn> <span class="cddl-op">/</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-respond" data-export="" tabindex="0" aria-haspopup="dialog">"respond"</dfn> <span class="cddl-op">/</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-wait" data-export="" tabindex="0" aria-haspopup="dialog">"wait"</dfn> <span class="cddl-op">/</span> <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.VirtualWalletAction" id="cddl-value-digitalcredentials-virtualwalletaction-clear" data-export="" tabindex="0" aria-haspopup="dialog">"clear"</dfn>
 
 <dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentials-setvirtualwalletbehaviorparameters" data-export="" tabindex="0" aria-haspopup="dialog">digitalCredentials.SetVirtualWalletBehaviorParameters</dfn> <span class="cddl-op">=</span> {
   <dfn data-dfn-type="cddl-key" data-dfn-for="digitalCredentials.SetVirtualWalletBehaviorParameters" id="cddl-key-digitalcredentials-setvirtualwalletbehaviorparameters-action" data-export="" tabindex="0" aria-haspopup="dialog">action</dfn>: <a href="#cddl-type-digitalcredentials-virtualwalletaction" class="cddl-name" data-link-type="cddl-type" id="ref-for-cddl-type-digitalcredentials-virtualwalletaction-1">digitalCredentials.VirtualWalletAction</a>,
@@ -3958,7 +4024,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       </section><section id="commands"><div class="header-wrapper"><h4 id="x14-1-2-commands"><bdi class="secno">14.1.2 </bdi>
         Commands
       </h4><a class="self-link" href="#commands" aria-label="Permalink for Section 14.1.2"></a></div>
-      <pre class="cddl def highlight" data-cddl-module="remote-cddl" id="cddl-block-1692865357"><span class="cddlHeader"><a class="self-link" href="#cddl-block-1692865357">CDDL</a></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentialscommand" data-export="" tabindex="0" aria-haspopup="dialog">DigitalCredentialsCommand</dfn> <span class="cddl-op">=</span> (
+      <pre class="cddl def highlight" data-cddl-module="remote-cddl" id="cddl-block-1692865357"><span class="cddlHeader"><a class="self-link" href="#cddl-block-1692865357">CDDL</a><button type="button" class="respec-button-copy-paste" title="Copy to clipboard" aria-label="Copy to clipboard" data-copy-ignore=".cddlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentialscommand" data-export="" tabindex="0" aria-haspopup="dialog">DigitalCredentialsCommand</dfn> <span class="cddl-op">=</span> (
   <a href="#cddl-type-digitalcredentials-setvirtualwalletbehavior" class="cddl-name" data-link-type="cddl-type" id="ref-for-cddl-type-digitalcredentials-setvirtualwalletbehavior-1">digitalCredentials.SetVirtualWalletBehavior</a>
 )</code></pre>
       <section id="the-digitalcredentials-setvirtualwalletbehavior-command"><div class="header-wrapper"><h5 id="x14-1-2-1-the-digitalcredentials-setvirtualwalletbehavior-command"><bdi class="secno">14.1.2.1 </bdi>
@@ -3969,7 +4040,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           Command Type
         </dt>
         <dd>
-          <pre class="cddl def highlight" data-cddl-module="remote-cddl" id="cddl-block-387937039"><span class="cddlHeader"><a class="self-link" href="#cddl-block-387937039">CDDL</a></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentials-setvirtualwalletbehavior" data-export="" tabindex="0" aria-haspopup="dialog">digitalCredentials.SetVirtualWalletBehavior</dfn> <span class="cddl-op">=</span> (
+          <pre class="cddl def highlight" data-cddl-module="remote-cddl" id="cddl-block-387937039"><span class="cddlHeader"><a class="self-link" href="#cddl-block-387937039">CDDL</a><button type="button" class="respec-button-copy-paste" title="Copy to clipboard" aria-label="Copy to clipboard" data-copy-ignore=".cddlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentials-setvirtualwalletbehavior" data-export="" tabindex="0" aria-haspopup="dialog">digitalCredentials.SetVirtualWalletBehavior</dfn> <span class="cddl-op">=</span> (
   <dfn data-dfn-type="cddl-key" data-dfn-for="digitalCredentials.SetVirtualWalletBehavior" id="cddl-key-digitalcredentials-setvirtualwalletbehavior-method" data-export="" tabindex="0" aria-haspopup="dialog">method</dfn>: <dfn data-dfn-type="cddl-value" data-dfn-for="digitalCredentials.SetVirtualWalletBehavior" id="cddl-value-digitalcredentials-setvirtualwalletbehavior-digitalcredentials-setvirtualwalletbehavior" data-export="" tabindex="0" aria-haspopup="dialog">"digitalCredentials.setVirtualWalletBehavior"</dfn>,
   <dfn data-dfn-type="cddl-key" data-dfn-for="digitalCredentials.SetVirtualWalletBehavior" id="cddl-key-digitalcredentials-setvirtualwalletbehavior-params" data-export="" tabindex="0" aria-haspopup="dialog">params</dfn>: <a href="#cddl-type-digitalcredentials-setvirtualwalletbehaviorparameters" class="cddl-name" data-link-type="cddl-type" id="ref-for-cddl-type-digitalcredentials-setvirtualwalletbehaviorparameters-1">digitalCredentials.SetVirtualWalletBehaviorParameters</a>
 )</code></pre>
@@ -3978,7 +4054,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
           Return Type
         </dt>
         <dd>
-          <pre class="cddl def highlight" data-cddl-module="local-cddl" id="cddl-block-1163816386"><span class="cddlHeader"><a class="self-link" href="#cddl-block-1163816386">CDDL</a></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentials-setvirtualwalletbehaviorresult" data-export="" tabindex="0" aria-haspopup="dialog">digitalCredentials.SetVirtualWalletBehaviorResult</dfn> <span class="cddl-op">=</span> <span class="cddl-name respec-offending-element" title="No CDDL definition found for `EmptyResult`." id="respec-offender-no-cddl-definition-found-for-emptyresult">EmptyResult</span></code></pre>
+          <pre class="cddl def highlight" data-cddl-module="local-cddl" id="cddl-block-1163816386"><span class="cddlHeader"><a class="self-link" href="#cddl-block-1163816386">CDDL</a><button type="button" class="respec-button-copy-paste" title="Copy to clipboard" aria-label="Copy to clipboard" data-copy-ignore=".cddlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><dfn data-dfn-type="cddl-type" id="cddl-type-digitalcredentials-setvirtualwalletbehaviorresult" data-export="" tabindex="0" aria-haspopup="dialog">digitalCredentials.SetVirtualWalletBehaviorResult</dfn> <span class="cddl-op">=</span> <a class="cddl-name" data-link-type="dfn" href="https://www.w3.org/TR/webdriver-bidi/#emptyresult" id="ref-for-index-term-emptyresult-1">EmptyResult</a></code></pre>
         </dd>
       </dl>
       <p>
@@ -4024,9 +4105,9 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         <li>If <var>action</var> is <code>"clear"</code>:
           <ol>
             <li>If <var>context</var> is not <code>null</code>, remove the entry for <var>context</var> from
-            the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-1">session</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-1">active virtual wallet behavior</a>.
+            the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-1">session's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-1">active virtual wallet behavior</a>.
             </li>
-            <li>Else, set the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-2">session</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-2">active virtual wallet behavior</a> to <code>null</code>.
+            <li>Else, set the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-2">session's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-2">active virtual wallet behavior</a> to <code>null</code>.
             </li>
           </ol>
         </li>
@@ -4035,11 +4116,11 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
             <li>Let <var>behavior</var> be a tuple of (<var>action</var>, <var>protocol</var>,
             <var>response</var>).
             </li>
-            <li>If <var>context</var> is not <code>null</code>, set the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-3">session</a>'s
+            <li>If <var>context</var> is not <code>null</code>, set the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-3">session's</a>
             <dfn id="dfn-active-virtual-wallet-behavior" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">active virtual wallet behavior</dfn> for the browsing context
             ID <var>context</var> to <var>behavior</var>.
             </li>
-            <li>Else, set the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-4">session</a>'s default <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-3">active virtual wallet behavior</a> to <var>behavior</var>.
+            <li>Else, set the WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-4">session's</a> default <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-3">active virtual wallet behavior</a> to <var>behavior</var>.
             </li>
           </ol>
         </li>
@@ -4092,10 +4173,10 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         </li>
         <li>Let <var>context ID</var> be the ID of <var>global</var>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#browsing-context" id="ref-for-index-term-browsing-context-1">browsing context</a>.
         </li>
-        <li>Let <var>behavior</var> be the current WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-5">session</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-4">active virtual wallet behavior</a> for <var>context ID</var>.
+        <li>Let <var>behavior</var> be the current WebDriver <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-5">session's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-4">active virtual wallet behavior</a> for <var>context ID</var>.
         </li>
         <li>If <var>behavior</var> is <code>null</code>, set <var>behavior</var> to the current WebDriver
-        <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-6">session</a>'s default <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-5">active virtual wallet behavior</a>.
+        <a data-link-type="dfn" href="https://www.w3.org/TR/webdriver2/#dfn-webdriver-session" id="ref-for-index-term-session-6">session's</a> default <a data-link-type="dfn|abstract-op" href="#dfn-active-virtual-wallet-behavior" class="internalDFN" id="ref-for-dfn-active-virtual-wallet-behavior-5">active virtual wallet behavior</a>.
         </li>
         <li>If <var>behavior</var> is <code>null</code>, return <code>false</code>.
         </li>
@@ -4121,12 +4202,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
             <li>Let <var>JS object</var> be the result of <a data-link-type="dfn" data-lt="parse a JSON string to a JavaScript value" href="https://infra.spec.whatwg.org/#parse-a-json-string-to-a-javascript-value" id="ref-for-index-term-parse-a-json-string-to-a-javascript-value-3">parsing</a> <var>JSON string</var> given <var>global</var>'s
             <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-realm" id="ref-for-index-term-relevant-realm-3">relevant realm</a>.
             </li>
-            <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-4">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-29">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-11">active promise</a> is <var>promise</var>.
+            <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-4">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-29">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-11">active promise</a> is <var>promise</var>.
             </li>
             <li><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task" id="ref-for-index-term-queue-a-global-task-4">Queue a global task</a> on the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source" id="ref-for-index-term-dom-manipulation-task-source-4">DOM manipulation task source</a>
             given <var>global</var> to perform the following steps:
               <ol>
-                <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-30">credential request coordinator</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-12">active promise</a> is not <var>promise</var>, then
+                <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-30">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-12">active promise</a> is not <var>promise</var>, then
                 return.
                 </li>
                 <li><a data-link-type="dfn|abstract-op" href="#dfn-clear-the-abort-signal" class="internalDFN" id="ref-for-dfn-clear-the-abort-signal-3">Clear the abort signal</a>.
@@ -4608,6 +4689,13 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
   </li>
         </ul>
       </li><li>
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-webdriver-bidi">WEBDRIVER-BIDI</a></cite>] defines the following:
+        <ul>
+          <li>
+    <span class="index-term" data-href="https://www.w3.org/TR/webdriver-bidi/#emptyresult" id="index-term-emptyresult" tabindex="0" aria-haspopup="dialog">EmptyResult</span>
+  </li>
+        </ul>
+      </li><li>
         <cite><a class="bibref" data-link-type="biblio" href="#bib-webidl">Web IDL Standard</a></cite> defines the following:
         <ul>
           <li>
@@ -4673,7 +4761,12 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       </li>
   </ul>
   </section></section>
-    <section id="idl-index"><div class="header-wrapper"><h2 id="b-idl-index"><bdi class="secno">B. </bdi>IDL Index</h2><a class="self-link" href="#idl-index" aria-label="Permalink for Section B."></a></div><pre class="idl def" id="actual-idl-index"><span class="idlHeader"><a class="self-link" href="#actual-idl-index">WebIDL</a></span><code><span data-idl="" class="idlDictionary" data-title="CredentialRequestOptions">partial dictionary <a data-idl="partial" data-link-type="dictionary" data-title="CredentialRequestOptions" class="idlID" data-dfn-for="CredentialRequestOptions" href="https://www.w3.org/TR/credential-management-1/#dictdef-credentialrequestoptions" id="ref-for-index-term-credentialrequestoptions-2">CredentialRequestOptions</a> {<span data-idl="" class="idlMember" data-title="digital" data-dfn-for="CredentialRequestOptions"><span class="idlType">
+    <section id="idl-index"><div class="header-wrapper"><h2 id="b-idl-index"><bdi class="secno">B. </bdi>IDL Index</h2><a class="self-link" href="#idl-index" aria-label="Permalink for Section B."></a></div><pre class="idl def" id="actual-idl-index"><span class="idlHeader"><a class="self-link" href="#actual-idl-index">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlDictionary" data-title="CredentialRequestOptions">partial dictionary <a data-idl="partial" data-link-type="dictionary" data-title="CredentialRequestOptions" class="idlID" data-dfn-for="CredentialRequestOptions" href="https://www.w3.org/TR/credential-management-1/#dictdef-credentialrequestoptions" id="ref-for-index-term-credentialrequestoptions-2">CredentialRequestOptions</a> {<span data-idl="" class="idlMember" data-title="digital" data-dfn-for="CredentialRequestOptions"><span class="idlType">
   <a data-link-type="idl" href="#dom-digitalcredentialrequestoptions" class="internalDFN" id="ref-for-dom-digitalcredentialrequestoptions-2"><code>DigitalCredentialRequestOptions</code></a></span> <a class="internalDFN idlName" data-link-type="dict-member" href="#dom-credentialrequestoptions-digital" id="ref-for-dom-credentialrequestoptions-digital-3"><code>digital</code></a>;</span>
 };</span>
 
@@ -4735,7 +4828,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
 <span>digitalCredentials.SetVirtualWalletBehavior</span> <span class="cddl-op">=</span> (
   <span>method</span>: <span>"digitalCredentials.setVirtualWalletBehavior"</span>,
   <span>params</span>: <a href="#cddl-type-digitalcredentials-setvirtualwalletbehaviorparameters" class="cddl-name" data-link-type="cddl-type" id="ref-for-cddl-type-digitalcredentials-setvirtualwalletbehaviorparameters-2">digitalCredentials.SetVirtualWalletBehaviorParameters</a>
-)</code></pre></section><section id="module-local-cddl"><div class="header-wrapper"><h3 id="cddl-index-module-local-cddl"><bdi class="secno">C.2 </bdi>Module: local-cddl</h3><a class="self-link" href="#cddl-index-module-local-cddl" aria-label="Permalink for Section C.2"></a></div><pre class="cddl def highlight"><code><span>digitalCredentials.SetVirtualWalletBehaviorResult</span> <span class="cddl-op">=</span> <span class="cddl-name respec-offending-element" title="No CDDL definition found for `EmptyResult`.">EmptyResult</span></code></pre></section></section>
+)</code></pre></section><section id="module-local-cddl"><div class="header-wrapper"><h3 id="cddl-index-module-local-cddl"><bdi class="secno">C.2 </bdi>Module: local-cddl</h3><a class="self-link" href="#cddl-index-module-local-cddl" aria-label="Permalink for Section C.2"></a></div><pre class="cddl def highlight"><code><span>digitalCredentials.SetVirtualWalletBehaviorResult</span> <span class="cddl-op">=</span> <a class="cddl-name" data-link-type="dfn" href="https://www.w3.org/TR/webdriver-bidi/#emptyresult" id="ref-for-index-term-emptyresult-2">EmptyResult</a></code></pre></section></section>
     <section id="conformance"><div class="header-wrapper"><h2 id="d-conformance"><bdi class="secno">D. </bdi>Conformance</h2><a class="self-link" href="#conformance" aria-label="Permalink for Section D."></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
         The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, <em class="rfc2119">MUST NOT</em>, <em class="rfc2119">OPTIONAL</em>, <em class="rfc2119">RECOMMENDED</em>, <em class="rfc2119">SHOULD</em>, and <em class="rfc2119">SHOULD NOT</em> in this document
         are to be interpreted as described in
@@ -4763,7 +4856,85 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
     </p>
   
 
-<div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-credential-type-examples" aria-label="Details for definition: Examples of these types">
+</section><section id="references" class="appendix"><div class="header-wrapper"><h2 id="f-references"><bdi class="secno">F. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix F."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="f-1-normative-references"><bdi class="secno">F.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix F.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-credential-management">[credential-management]</dt><dd>
+      <a href="https://www.w3.org/TR/credential-management-1/"><cite>Credential Management Level 1</cite></a>. Nina Satragno; Marcos Caceres.  W3C. 22 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/credential-management-1/">https://www.w3.org/TR/credential-management-1/</a>
+    </dd><dt id="bib-dom">[dom]</dt><dd>
+      <a href="https://dom.spec.whatwg.org/"><cite>DOM Standard</cite></a>. Anne van Kesteren.  WHATWG. Living Standard. URL: <a href="https://dom.spec.whatwg.org/">https://dom.spec.whatwg.org/</a>
+    </dd><dt id="bib-ecmascript">[ECMASCRIPT]</dt><dd>
+      <a href="https://tc39.es/ecma262/multipage/"><cite>ECMAScript Language Specification</cite></a>.  Ecma International. URL: <a href="https://tc39.es/ecma262/multipage/">https://tc39.es/ecma262/multipage/</a>
+    </dd><dt id="bib-fido-client-to-authenticator-protocol-v2-3">[FIDO-CLIENT-TO-AUTHENTICATOR-PROTOCOL-V2.3]</dt><dd>
+      <a href="https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html"><cite>Client to Authenticator Protocol (CTAP)</cite></a>.  FIDO Alliance. Editor's Draft. URL: <a href="https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html">https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html</a>
+    </dd><dt id="bib-html">[html]</dt><dd>
+      <a href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>. Anne van Kesteren; Domenic Denicola; Dominic Farolino; Ian Hickson; Philip Jägenstedt; Simon Pieters.  WHATWG. Living Standard. URL: <a href="https://html.spec.whatwg.org/multipage/">https://html.spec.whatwg.org/multipage/</a>
+    </dd><dt id="bib-infra">[INFRA]</dt><dd>
+      <a href="https://infra.spec.whatwg.org/"><cite>Infra Standard</cite></a>. Anne van Kesteren; Domenic Denicola.  WHATWG. Living Standard. URL: <a href="https://infra.spec.whatwg.org/">https://infra.spec.whatwg.org/</a>
+    </dd><dt id="bib-iso18013-7">[ISO18013-7]</dt><dd>
+      <a href="https://www.iso.org/standard/91154.html"><cite>ISO/IEC 18013-7:2025 ISO-compliant driving licence, Part 7: Mobile driving licence (mDL) add-on functions</cite></a>. ISO/IEC JTC 1/SC 17.  International Organization for Standardization. May 2025. URL: <a href="https://www.iso.org/standard/91154.html">https://www.iso.org/standard/91154.html</a>
+    </dd><dt id="bib-openid4vci">[OPENID4VCI]</dt><dd>
+      <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html"><cite>OpenID for Verifiable Credential Issuance 1.0</cite></a>. Torsten Lodderstedt; Kristina Yasuda; Tobias Looker; Paul Bastian.  OpenID Foundation. 16 September 2025. Final. URL: <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html</a>
+    </dd><dt id="bib-openid4vp">[OPENID4VP]</dt><dd>
+      <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html"><cite>OpenID for Verifiable Presentations 1.0</cite></a>. Oliver Terbu; Torsten Lodderstedt; Kristina Yasuda; Daniel Fett; Joseph Heenan.  OpenID Foundation. 9 July 2025. Final. URL: <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">https://openid.net/specs/openid-4-verifiable-presentations-1_0.html</a>
+    </dd><dt id="bib-permissions">[permissions]</dt><dd>
+      <a href="https://www.w3.org/TR/permissions/"><cite>Permissions</cite></a>. Marcos Caceres; Mike Taylor.  W3C. 26 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/permissions/">https://www.w3.org/TR/permissions/</a>
+    </dd><dt id="bib-permissions-policy">[permissions-policy]</dt><dd>
+      <a href="https://www.w3.org/TR/permissions-policy-1/"><cite>Permissions Policy</cite></a>. Ian Clelland; Ari Chivukula.  W3C. 26 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/permissions-policy-1/">https://www.w3.org/TR/permissions-policy-1/</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
+    </dd><dt id="bib-vc-data-model">[vc-data-model]</dt><dd>
+      <a href="https://www.w3.org/TR/vc-data-model-2.0/"><cite>Verifiable Credentials Data Model v2.0</cite></a>. Ivan Herman; Michael Jones; Manu Sporny; Ted Thibodeau Jr; Gabe Cohen.  W3C. 15 May 2025. W3C Recommendation. URL: <a href="https://www.w3.org/TR/vc-data-model-2.0/">https://www.w3.org/TR/vc-data-model-2.0/</a>
+    </dd><dt id="bib-vc-use-cases">[vc-use-cases]</dt><dd>
+      <a href="https://www.w3.org/TR/vc-use-cases/"><cite>Verifiable Credentials Use Cases</cite></a>. Joe Andrieu; Kevin Dean.  W3C. 18 March 2026. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/vc-use-cases/">https://www.w3.org/TR/vc-use-cases/</a>
+    </dd><dt id="bib-wcag22">[WCAG22]</dt><dd>
+      <a href="https://www.w3.org/TR/WCAG22/"><cite>Web Content Accessibility Guidelines (WCAG) 2.2</cite></a>. Michael Cooper; Andrew Kirkpatrick; Alastair Campbell; Rachael Bradley Montgomery; Charles Adams.  W3C. 12 December 2024. W3C Recommendation. URL: <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a>
+    </dd><dt id="bib-wcag2ict-22">[WCAG2ICT-22]</dt><dd>
+      <a href="https://www.w3.org/TR/wcag2ict-22/"><cite>Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)</cite></a>. Mary Jo Mueller; Phil Day; Daniel Montalvo.  W3C. 11 December 2025. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/wcag2ict-22/">https://www.w3.org/TR/wcag2ict-22/</a>
+    </dd><dt id="bib-webdriver">[webdriver]</dt><dd>
+      <a href="https://www.w3.org/TR/webdriver2/"><cite>WebDriver</cite></a>. Simon Stewart; David Burns.  W3C. 26 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/webdriver2/">https://www.w3.org/TR/webdriver2/</a>
+    </dd><dt id="bib-webdriver-bidi">[webdriver-bidi]</dt><dd>
+      <a href="https://www.w3.org/TR/webdriver-bidi/"><cite>WebDriver BiDi</cite></a>. James Graham; Alex Rudenko; Maksim Sadym.  W3C. 26 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/webdriver-bidi/">https://www.w3.org/TR/webdriver-bidi/</a>
+    </dd><dt id="bib-webidl">[webidl]</dt><dd>
+      <a href="https://webidl.spec.whatwg.org/"><cite>Web IDL Standard</cite></a>. Edgar Chen; Timothy Gu.  WHATWG. Living Standard. URL: <a href="https://webidl.spec.whatwg.org/">https://webidl.spec.whatwg.org/</a>
+    </dd></dl>
+  </section><section id="informative-references"><div class="header-wrapper"><h3 id="f-2-informative-references"><bdi class="secno">F.2 </bdi>Informative references</h3><a class="self-link" href="#informative-references" aria-label="Permalink for Appendix F.2"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-credential-considerations">[credential-considerations]</dt><dd>
+      <a href="https://github.com/w3c/credential-considerations/blob/main/credentials-considerations.md"><cite>User considerations for credentials on the Web</cite></a>. Nick Doty; Rick Byers.  W3C. 2025-03-26. URL: <a href="https://github.com/w3c/credential-considerations/blob/main/credentials-considerations.md">https://github.com/w3c/credential-considerations/blob/main/credentials-considerations.md</a>
+    </dd><dt id="bib-csp3">[CSP3]</dt><dd>
+      <a href="https://www.w3.org/TR/CSP3/"><cite>Content Security Policy Level 3</cite></a>. Mike West; Antonio Sartori.  W3C. 27 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/CSP3/">https://www.w3.org/TR/CSP3/</a>
+    </dd><dt id="bib-custom-schemes">[custom-schemes]</dt><dd>
+      <a href="https://github.com/w3c-fedid/digital-credentials/blob/main/custom-schemes.md"><cite>Concerns with custom schemes for identity presentment</cite></a>. Rick Byers.  W3C. 2024-05-01. URL: <a href="https://github.com/w3c-fedid/digital-credentials/blob/main/custom-schemes.md">https://github.com/w3c-fedid/digital-credentials/blob/main/custom-schemes.md</a>
+    </dd><dt id="bib-identity-web-impact">[identity-web-impact]</dt><dd>
+      <a href="https://www.w3.org/reports/identity-web-impact"><cite>Identity &amp; the Web</cite></a>. Simone Onofri.  W3C. 2025-02-25. URL: <a href="https://www.w3.org/reports/identity-web-impact">https://www.w3.org/reports/identity-web-impact</a>
+    </dd><dt id="bib-iso18013-5">[ISO18013-5]</dt><dd>
+      <a href="https://www.iso.org/standard/69084.html"><cite>ISO/IEC 18013-5:2021 ISO-compliant driving licence, Part 5: Mobile driving licence (mDL) application</cite></a>. ISO/IEC JTC 1/SC 17.  International Organization for Standardization. September 2021. URL: <a href="https://www.iso.org/standard/69084.html">https://www.iso.org/standard/69084.html</a>
+    </dd><dt id="bib-presenting-credentials-on-the-web">[presenting-credentials-on-the-web]</dt><dd>
+      <a href="https://docs.google.com/document/d/1Ppaz_EnhzHqPOz5UusRJvbSunh-RXPWgJ3Np_TM2EE0/"><cite>Presenting Credentials on the Web</cite></a>. Simone Onofri. URL: <a href="https://docs.google.com/document/d/1Ppaz_EnhzHqPOz5UusRJvbSunh-RXPWgJ3Np_TM2EE0/">https://docs.google.com/document/d/1Ppaz_EnhzHqPOz5UusRJvbSunh-RXPWgJ3Np_TM2EE0/</a>
+    </dd><dt id="bib-prevent-credential-abuse">[prevent-credential-abuse]</dt><dd>
+      <a href="https://www.w3.org/2001/tag/doc/prevent-credential-abuse/"><cite>Preventing Abuse of Digital Credentials</cite></a>. Daniel Appelquist; Martin Thomson.  W3C. 14 November 2025. TAG Finding. URL: <a href="https://www.w3.org/2001/tag/doc/prevent-credential-abuse/">https://www.w3.org/2001/tag/doc/prevent-credential-abuse/</a>
+    </dd><dt id="bib-privacy-principles">[privacy-principles]</dt><dd>
+      <a href="https://www.w3.org/TR/privacy-principles/"><cite>Privacy Principles</cite></a>. Robin Berjon; Jeffrey Yasskin.  W3C. 15 May 2025. STMT. URL: <a href="https://www.w3.org/TR/privacy-principles/">https://www.w3.org/TR/privacy-principles/</a>
+    </dd><dt id="bib-rfc6973">[rfc6973]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc6973/"><cite>Privacy Considerations for Internet Protocols</cite></a>. A. Cooper; H. Tschofenig; B. Aboba; J. Peterson; J. Morris; M. Hansen; R. Smith.  IETF. July 2013. Informational. URL: <a href="https://www.rfc-editor.org/info/rfc6973/">https://www.rfc-editor.org/info/rfc6973/</a>
+    </dd><dt id="bib-secure-contexts">[secure-contexts]</dt><dd>
+      <a href="https://www.w3.org/TR/secure-contexts/"><cite>Secure Contexts</cite></a>. Mike West.  W3C. 10 November 2023. CRD. URL: <a href="https://www.w3.org/TR/secure-contexts/">https://www.w3.org/TR/secure-contexts/</a>
+    </dd><dt id="bib-sri">[SRI]</dt><dd>
+      <a href="https://www.w3.org/TR/sri-2/"><cite>Subresource Integrity</cite></a>. Frederik Braun.  W3C. 20 March 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/sri-2/">https://www.w3.org/TR/sri-2/</a>
+    </dd><dt id="bib-threat-model-decentralized-credentials">[threat-model-decentralized-credentials]</dt><dd>
+      <a href="https://www.w3.org/TR/threat-model-decentralized-credentials/"><cite>Threat Model for Decentralized Credentials</cite></a>. Simone Onofri; Amir Sharif.  W3C. 8 September 2026. DNOTE. URL: <a href="https://www.w3.org/TR/threat-model-decentralized-credentials/">https://www.w3.org/TR/threat-model-decentralized-credentials/</a>
+    </dd><dt id="bib-trusted-types">[trusted-types]</dt><dd>
+      <a href="https://www.w3.org/TR/trusted-types/"><cite>Trusted Types</cite></a>. Krzysztof Kotowicz.  W3C. 7 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/trusted-types/">https://www.w3.org/TR/trusted-types/</a>
+    </dd><dt id="bib-url">[URL]</dt><dd>
+      <a href="https://url.spec.whatwg.org/"><cite>URL Standard</cite></a>. Anne van Kesteren.  WHATWG. Living Standard. URL: <a href="https://url.spec.whatwg.org/">https://url.spec.whatwg.org/</a>
+    </dd><dt id="bib-web-dev-strict-csp-article">[web-dev-strict-csp-article]</dt><dd>
+      <a href="https://web.dev/articles/strict-csp"><cite>Mitigate cross-site scripting (XSS) with a strict Content Security Policy (CSP)</cite></a>.  web.dev. 2024-09-13. URL: <a href="https://web.dev/articles/strict-csp">https://web.dev/articles/strict-csp</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><svg class="respec-copy-sprite" aria-hidden="true"><symbol id="respec-copy-icon" viewBox="0 0 14 16"><path fill-rule="evenodd" d="M2 13h4v1H2v-1zm5-6H2v1h5V7zm2 3V8l-3 3 3 3v-2h5v-2H9zM4.5 9H2v1h2.5V9zM2 12h2.5v-1H2v1zm9 1h1v2c-.02.28-.11.52-.3.7-.19.18-.42.28-.7.3H1c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1h3c0-1.11.89-2 2-2 1.11 0 2 .89 2 2h3c.55 0 1 .45 1 1v5h-1V6H1v9h10v-2zM2 5h8c0-.55-.45-1-1-1H8c-.55 0-1-.45-1-1s-.45-1-1-1-1 .45-1 1-.45 1-1 1H3c-.55 0-1 .45-1 1z"></path></symbol><symbol id="respec-copy-check" viewBox="0 0 64 64"><path d="M55 17a3 3 0 0 1 0 4L26 50a3 3 0 0 1-4 0L9 37a3 3 0 1 1 4-4l11 11 27-27a3 3 0 0 1 4 0z"></path></symbol></svg><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-credential-type-examples" aria-label="Details for definition: Examples of these types">
       <span class="caret"></span>
       <div>
         <a class="self-link" href="#dfn-credential-type-examples" aria-label="Permalink for definition: Examples of these types. Activate to close this dialog.">Permalink</a>
@@ -8404,6 +8575,21 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <a href="#ref-for-index-term-success-1" title="§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command">§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command</a> 
     </li>
   </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-emptyresult" aria-label="Details for definition: EmptyResult">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="https://www.w3.org/TR/webdriver-bidi/#emptyresult" aria-label="Permalink for definition: EmptyResult. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-index-term-emptyresult-1" title="§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command">§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command</a> 
+    </li><li>
+      <a href="#ref-for-index-term-emptyresult-2" title="§ C.2 Module: local-cddl">§ C.2 Module: local-cddl</a> 
+    </li>
+  </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-a-new-promise" aria-label="Details for definition: a new promise">
       <span class="caret"></span>
       <div>
@@ -8899,96 +9085,162 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
     <symbol id="respec-dfn-panel-copy-icon" viewBox="0 0 14 16">
       <path fill-rule="evenodd" d="M2 13h4v1H2v-1zm5-6H2v1h5V7zm2 3V8l-3 3 3 3v-2h5v-2H9zM4.5 9H2v1h2.5V9zM2 12h2.5v-1H2v1zm9 1h1v2c-.02.28-.11.52-.3.7-.19.18-.42.28-.7.3H1c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1h3c0-1.11.89-2 2-2 1.11 0 2 .89 2 2h3c.55 0 1 .45 1 1v5h-1V6H1v9h10v-2zM2 5h8c0-.55-.45-1-1-1H8c-.55 0-1-.45-1-1s-.45-1-1-1-1 .45-1 1-.45 1-1 1H3c-.55 0-1 .45-1 1z"></path>
     </symbol>
-  </svg><script id="respec-copy-paste">
-    document.querySelectorAll(".respec-button-copy-paste").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        var pre = this.closest("pre");
-        if (!pre) return;
-        var sel = this.dataset.copyHeader;
-        var clone = pre.cloneNode(true);
-        if (sel) { var h = clone.querySelector(sel); if (h) h.remove(); }
-        navigator.clipboard.writeText(clone.textContent);
-      });
+  </svg><script id="respec-copy-paste">(() => {
+// @ts-check
+if (typeof document.respec?.ready?.then === "function") {
+  document.respec.ready.then(setupClipboard);
+} else {
+  setupClipboard();
+}
+
+function setupClipboard() {
+  const latestWrite = new WeakMap();
+  const timers = new WeakMap();
+
+  // Created up front: a live region that is created and filled in the same
+  // click is often not announced. It goes first in the body, so a page the
+  // browser saves holds it before this script runs again. ReSpec's own save
+  // drops it (removeOnSave), and the saved page's script makes a new one.
+  /** @type {HTMLElement} */
+  const status =
+    document.getElementById("respec-copy-status") ?? createStatus();
+
+  // A page saved by the browser during a confirmation keeps the attributes and
+  // the announcement text, but not the timer that would remove them. In a saved
+  // page this script runs while the page is still loading, before every button
+  // is parsed, so clean again once the page has loaded, leaving the buttons
+  // this script has confirmed.
+  const clearSavedConfirmations = () => {
+    document.querySelectorAll(".respec-button-copy-paste").forEach(button => {
+      if (timers.has(button)) return;
+      button.removeAttribute("data-copy-state");
+      button.removeAttribute("data-label");
     });
-  </script></section><section id="references" class="appendix"><div class="header-wrapper"><h2 id="f-references"><bdi class="secno">F. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix F."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="f-1-normative-references"><bdi class="secno">F.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix F.1"></a></div>
-    
-    <dl class="bibliography"><dt id="bib-credential-management">[credential-management]</dt><dd>
-      <a href="https://www.w3.org/TR/credential-management-1/"><cite>Credential Management Level 1</cite></a>. Nina Satragno; Marcos Caceres.  W3C. 22 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/credential-management-1/">https://www.w3.org/TR/credential-management-1/</a>
-    </dd><dt id="bib-dom">[dom]</dt><dd>
-      <a href="https://dom.spec.whatwg.org/"><cite>DOM Standard</cite></a>. Anne van Kesteren.  WHATWG. Living Standard. URL: <a href="https://dom.spec.whatwg.org/">https://dom.spec.whatwg.org/</a>
-    </dd><dt id="bib-ecmascript">[ECMASCRIPT]</dt><dd>
-      <a href="https://tc39.es/ecma262/multipage/"><cite>ECMAScript Language Specification</cite></a>.  Ecma International. URL: <a href="https://tc39.es/ecma262/multipage/">https://tc39.es/ecma262/multipage/</a>
-    </dd><dt id="bib-fido-client-to-authenticator-protocol-v2-3">[FIDO-CLIENT-TO-AUTHENTICATOR-PROTOCOL-V2.3]</dt><dd>
-      <a href="https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html"><cite>Client to Authenticator Protocol (CTAP)</cite></a>.  FIDO Alliance. Editor's Draft. URL: <a href="https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html">https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html</a>
-    </dd><dt id="bib-html">[html]</dt><dd>
-      <a href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>. Anne van Kesteren; Domenic Denicola; Dominic Farolino; Ian Hickson; Philip Jägenstedt; Simon Pieters.  WHATWG. Living Standard. URL: <a href="https://html.spec.whatwg.org/multipage/">https://html.spec.whatwg.org/multipage/</a>
-    </dd><dt id="bib-infra">[INFRA]</dt><dd>
-      <a href="https://infra.spec.whatwg.org/"><cite>Infra Standard</cite></a>. Anne van Kesteren; Domenic Denicola.  WHATWG. Living Standard. URL: <a href="https://infra.spec.whatwg.org/">https://infra.spec.whatwg.org/</a>
-    </dd><dt id="bib-iso18013-7">[ISO18013-7]</dt><dd>
-      <a href="https://www.iso.org/standard/91154.html"><cite>ISO/IEC 18013-7:2025 ISO-compliant driving licence, Part 7: Mobile driving licence (mDL) add-on functions</cite></a>. ISO/IEC JTC 1/SC 17.  International Organization for Standardization. May 2025. URL: <a href="https://www.iso.org/standard/91154.html">https://www.iso.org/standard/91154.html</a>
-    </dd><dt id="bib-openid4vci">[OPENID4VCI]</dt><dd>
-      <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html"><cite>OpenID for Verifiable Credential Issuance 1.0</cite></a>. Torsten Lodderstedt; Kristina Yasuda; Tobias Looker; Paul Bastian.  OpenID Foundation. 16 September 2025. Final. URL: <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html</a>
-    </dd><dt id="bib-openid4vp">[OPENID4VP]</dt><dd>
-      <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html"><cite>OpenID for Verifiable Presentations 1.0</cite></a>. Oliver Terbu; Torsten Lodderstedt; Kristina Yasuda; Daniel Fett; Joseph Heenan.  OpenID Foundation. 9 July 2025. Final. URL: <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">https://openid.net/specs/openid-4-verifiable-presentations-1_0.html</a>
-    </dd><dt id="bib-permissions">[permissions]</dt><dd>
-      <a href="https://www.w3.org/TR/permissions/"><cite>Permissions</cite></a>. Marcos Caceres; Mike Taylor.  W3C. 26 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/permissions/">https://www.w3.org/TR/permissions/</a>
-    </dd><dt id="bib-permissions-policy">[permissions-policy]</dt><dd>
-      <a href="https://www.w3.org/TR/permissions-policy-1/"><cite>Permissions Policy</cite></a>. Ian Clelland; Ari Chivukula.  W3C. 26 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/permissions-policy-1/">https://www.w3.org/TR/permissions-policy-1/</a>
-    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
-      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
-    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
-      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
-    </dd><dt id="bib-vc-data-model">[vc-data-model]</dt><dd>
-      <a href="https://www.w3.org/TR/vc-data-model-2.0/"><cite>Verifiable Credentials Data Model v2.0</cite></a>. Ivan Herman; Michael Jones; Manu Sporny; Ted Thibodeau Jr; Gabe Cohen.  W3C. 15 May 2025. W3C Recommendation. URL: <a href="https://www.w3.org/TR/vc-data-model-2.0/">https://www.w3.org/TR/vc-data-model-2.0/</a>
-    </dd><dt id="bib-vc-use-cases">[vc-use-cases]</dt><dd>
-      <a href="https://www.w3.org/TR/vc-use-cases/"><cite>Verifiable Credentials Use Cases</cite></a>. Joe Andrieu; Kevin Dean.  W3C. 18 March 2026. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/vc-use-cases/">https://www.w3.org/TR/vc-use-cases/</a>
-    </dd><dt id="bib-wcag22">[WCAG22]</dt><dd>
-      <a href="https://www.w3.org/TR/WCAG22/"><cite>Web Content Accessibility Guidelines (WCAG) 2.2</cite></a>. Michael Cooper; Andrew Kirkpatrick; Alastair Campbell; Rachael Bradley Montgomery; Charles Adams.  W3C. 12 December 2024. W3C Recommendation. URL: <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a>
-    </dd><dt id="bib-wcag2ict-22">[WCAG2ICT-22]</dt><dd>
-      <a href="https://www.w3.org/TR/wcag2ict-22/"><cite>Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies (WCAG2ICT)</cite></a>. Mary Jo Mueller; Phil Day; Daniel Montalvo.  W3C. 11 December 2025. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/wcag2ict-22/">https://www.w3.org/TR/wcag2ict-22/</a>
-    </dd><dt id="bib-webdriver">[webdriver]</dt><dd>
-      <a href="https://www.w3.org/TR/webdriver2/"><cite>WebDriver</cite></a>. Simon Stewart; David Burns.  W3C. 26 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/webdriver2/">https://www.w3.org/TR/webdriver2/</a>
-    </dd><dt id="bib-webdriver-bidi">[webdriver-bidi]</dt><dd>
-      <a href="https://www.w3.org/TR/webdriver-bidi/"><cite>WebDriver BiDi</cite></a>. James Graham; Alex Rudenko; Maksim Sadym.  W3C. 26 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/webdriver-bidi/">https://www.w3.org/TR/webdriver-bidi/</a>
-    </dd><dt id="bib-webidl">[webidl]</dt><dd>
-      <a href="https://webidl.spec.whatwg.org/"><cite>Web IDL Standard</cite></a>. Edgar Chen; Timothy Gu.  WHATWG. Living Standard. URL: <a href="https://webidl.spec.whatwg.org/">https://webidl.spec.whatwg.org/</a>
-    </dd></dl>
-  </section><section id="informative-references"><div class="header-wrapper"><h3 id="f-2-informative-references"><bdi class="secno">F.2 </bdi>Informative references</h3><a class="self-link" href="#informative-references" aria-label="Permalink for Appendix F.2"></a></div>
-    
-    <dl class="bibliography"><dt id="bib-credential-considerations">[credential-considerations]</dt><dd>
-      <a href="https://github.com/w3c/credential-considerations/blob/main/credentials-considerations.md"><cite>User considerations for credentials on the Web</cite></a>. Nick Doty; Rick Byers.  W3C. 2025-03-26. URL: <a href="https://github.com/w3c/credential-considerations/blob/main/credentials-considerations.md">https://github.com/w3c/credential-considerations/blob/main/credentials-considerations.md</a>
-    </dd><dt id="bib-csp3">[CSP3]</dt><dd>
-      <a href="https://www.w3.org/TR/CSP3/"><cite>Content Security Policy Level 3</cite></a>. Mike West; Antonio Sartori.  W3C. 27 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/CSP3/">https://www.w3.org/TR/CSP3/</a>
-    </dd><dt id="bib-custom-schemes">[custom-schemes]</dt><dd>
-      <a href="https://github.com/w3c-fedid/digital-credentials/blob/main/custom-schemes.md"><cite>Concerns with custom schemes for identity presentment</cite></a>. Rick Byers.  W3C. 2024-05-01. URL: <a href="https://github.com/w3c-fedid/digital-credentials/blob/main/custom-schemes.md">https://github.com/w3c-fedid/digital-credentials/blob/main/custom-schemes.md</a>
-    </dd><dt id="bib-identity-web-impact">[identity-web-impact]</dt><dd>
-      <a href="https://www.w3.org/reports/identity-web-impact"><cite>Identity &amp; the Web</cite></a>. Simone Onofri.  W3C. 2025-02-25. URL: <a href="https://www.w3.org/reports/identity-web-impact">https://www.w3.org/reports/identity-web-impact</a>
-    </dd><dt id="bib-iso18013-5">[ISO18013-5]</dt><dd>
-      <a href="https://www.iso.org/standard/69084.html"><cite>ISO/IEC 18013-5:2021 ISO-compliant driving licence, Part 5: Mobile driving licence (mDL) application</cite></a>. ISO/IEC JTC 1/SC 17.  International Organization for Standardization. September 2021. URL: <a href="https://www.iso.org/standard/69084.html">https://www.iso.org/standard/69084.html</a>
-    </dd><dt id="bib-presenting-credentials-on-the-web">[presenting-credentials-on-the-web]</dt><dd>
-      <a href="https://docs.google.com/document/d/1Ppaz_EnhzHqPOz5UusRJvbSunh-RXPWgJ3Np_TM2EE0/"><cite>Presenting Credentials on the Web</cite></a>. Simone Onofri. URL: <a href="https://docs.google.com/document/d/1Ppaz_EnhzHqPOz5UusRJvbSunh-RXPWgJ3Np_TM2EE0/">https://docs.google.com/document/d/1Ppaz_EnhzHqPOz5UusRJvbSunh-RXPWgJ3Np_TM2EE0/</a>
-    </dd><dt id="bib-prevent-credential-abuse">[prevent-credential-abuse]</dt><dd>
-      <a href="https://www.w3.org/2001/tag/doc/prevent-credential-abuse/"><cite>Preventing Abuse of Digital Credentials</cite></a>. Daniel Appelquist; Martin Thomson.  W3C. 14 November 2025. TAG Finding. URL: <a href="https://www.w3.org/2001/tag/doc/prevent-credential-abuse/">https://www.w3.org/2001/tag/doc/prevent-credential-abuse/</a>
-    </dd><dt id="bib-privacy-principles">[privacy-principles]</dt><dd>
-      <a href="https://www.w3.org/TR/privacy-principles/"><cite>Privacy Principles</cite></a>. Robin Berjon; Jeffrey Yasskin.  W3C. 15 May 2025. STMT. URL: <a href="https://www.w3.org/TR/privacy-principles/">https://www.w3.org/TR/privacy-principles/</a>
-    </dd><dt id="bib-rfc6973">[rfc6973]</dt><dd>
-      <a href="https://www.rfc-editor.org/info/rfc6973/"><cite>Privacy Considerations for Internet Protocols</cite></a>. A. Cooper; H. Tschofenig; B. Aboba; J. Peterson; J. Morris; M. Hansen; R. Smith.  IETF. July 2013. Informational. URL: <a href="https://www.rfc-editor.org/info/rfc6973/">https://www.rfc-editor.org/info/rfc6973/</a>
-    </dd><dt id="bib-secure-contexts">[secure-contexts]</dt><dd>
-      <a href="https://www.w3.org/TR/secure-contexts/"><cite>Secure Contexts</cite></a>. Mike West.  W3C. 10 November 2023. CRD. URL: <a href="https://www.w3.org/TR/secure-contexts/">https://www.w3.org/TR/secure-contexts/</a>
-    </dd><dt id="bib-sri">[SRI]</dt><dd>
-      <a href="https://www.w3.org/TR/sri-2/"><cite>Subresource Integrity</cite></a>. Frederik Braun.  W3C. 20 March 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/sri-2/">https://www.w3.org/TR/sri-2/</a>
-    </dd><dt id="bib-threat-model-decentralized-credentials">[threat-model-decentralized-credentials]</dt><dd>
-      <a href="https://www.w3.org/TR/threat-model-decentralized-credentials/"><cite>Threat Model for Decentralized Credentials</cite></a>. Simone Onofri; Amir Sharif.  W3C. 8 September 2026. DNOTE. URL: <a href="https://www.w3.org/TR/threat-model-decentralized-credentials/">https://www.w3.org/TR/threat-model-decentralized-credentials/</a>
-    </dd><dt id="bib-trusted-types">[trusted-types]</dt><dd>
-      <a href="https://www.w3.org/TR/trusted-types/"><cite>Trusted Types</cite></a>. Krzysztof Kotowicz.  W3C. 7 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/trusted-types/">https://www.w3.org/TR/trusted-types/</a>
-    </dd><dt id="bib-url">[URL]</dt><dd>
-      <a href="https://url.spec.whatwg.org/"><cite>URL Standard</cite></a>. Anne van Kesteren.  WHATWG. Living Standard. URL: <a href="https://url.spec.whatwg.org/">https://url.spec.whatwg.org/</a>
-    </dd><dt id="bib-web-dev-strict-csp-article">[web-dev-strict-csp-article]</dt><dd>
-      <a href="https://web.dev/articles/strict-csp"><cite>Mitigate cross-site scripting (XSS) with a strict Content Security Policy (CSP)</cite></a>.  web.dev. 2024-09-13. URL: <a href="https://web.dev/articles/strict-csp">https://web.dev/articles/strict-csp</a>
-    </dd></dl>
-  </section></section><p role="navigation" id="back-to-top">
-    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
-  </p><script id="respec-highlight-vars">(() => {
+  };
+  clearSavedConfirmations();
+  document.addEventListener("DOMContentLoaded", clearSavedConfirmations);
+  status.textContent = "";
+
+  // Capture phase, so an author's container that stops propagation cannot
+  // stop the copy.
+  document.addEventListener("click", onClick, true);
+
+  // Last, so the buttons show only once the listener is in place, and only on
+  // a page with the clipboard API (a saved file served over plain http has
+  // none). An adopted style sheet is not saved with the page, so a saved copy
+  // shows its buttons only while its own script runs. A browser without
+  // adopted style sheets gets a style element that ReSpec drops when it saves.
+  if (navigator.clipboard) {
+    const rule =
+      "@media not print { .respec-button-copy-paste { display: grid; } }";
+    try {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(rule);
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    } catch {
+      const style = document.createElement("style");
+      style.className = "removeOnSave";
+      document.head.append(style);
+      // Inserted through the style sheet, so the rule is not in the markup that
+      // a browser saves.
+      style.sheet?.insertRule(rule);
+    }
+  }
+
+  /** The span is written with its role before it enters the page, so it is announced. */
+  function createStatus() {
+    const span = document.createElement("span");
+    span.id = "respec-copy-status";
+    span.className = "respec-visually-hidden removeOnSave";
+    span.setAttribute("role", "status");
+    document.body.prepend(span);
+    return span;
+  }
+
+  /** @param {MouseEvent} event */
+  function onClick(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = /** @type {HTMLElement | null} */ (
+      target.closest(".respec-button-copy-paste")
+    );
+    if (!button) return;
+    const text = getCopyText(button);
+    if (text === null) return;
+    if (!navigator.clipboard) {
+      console.warn(
+        "Copying needs a secure page, such as one served over https."
+      );
+      return;
+    }
+    // Claim a copy only once the clipboard has taken the text. A write is
+    // refused in a cross-origin frame or with the permission denied. Two
+    // clicks can leave writes pending together, and only the newest reports.
+    const write = (latestWrite.get(button) ?? 0) + 1;
+    latestWrite.set(button, write);
+    navigator.clipboard.writeText(text).then(
+      () => {
+        if (latestWrite.get(button) === write) acknowledge(button, "copied");
+      },
+      error => {
+        console.warn("Could not write to the clipboard.", error);
+        if (latestWrite.get(button) === write) acknowledge(button, "failed");
+      }
+    );
+  }
+
+  /**
+   * The text a button copies: its code block, minus the part it says to ignore.
+   * @param {HTMLElement} button
+   * @returns {string | null}
+   */
+  function getCopyText(button) {
+    const pre = button.closest("pre");
+    if (!pre) return null;
+    const clone = /** @type {HTMLElement} */ (pre.cloneNode(true));
+    const ignoreSelector = button.dataset.copyIgnore;
+    if (ignoreSelector) clone.querySelector(ignoreSelector)?.remove();
+    return clone.textContent;
+  }
+
+  /**
+   * Announce an outcome and show it on the button for a moment.
+   * @param {HTMLElement} button
+   * @param {"copied" | "failed"} outcome
+   */
+  function acknowledge(button, outcome) {
+    const label =
+      (outcome === "copied"
+        ? button.dataset.copiedLabel
+        : button.dataset.failedLabel) || "";
+    if (typeof button.ariaNotify === "function") {
+      button.ariaNotify(label);
+    } else {
+      // A live region ignores an unchanged string, so alternate a zero-width space.
+      status.textContent =
+        status.textContent === label ? `${label}\u200B` : label;
+    }
+    // The label stays on the button after the message ends, so the bubble keeps
+    // its text while it fades out.
+    button.dataset.label = label;
+    // A new result replaces the one on show and the timer that would end it.
+    clearTimeout(timers.get(button));
+    button.dataset.copyState = outcome;
+    timers.set(
+      button,
+      setTimeout(() => {
+        delete button.dataset.copyState;
+        // The live region is shared, so another button's message may still be showing.
+        if (
+          !document.querySelector(".respec-button-copy-paste[data-copy-state]")
+        ) {
+          status.textContent = "";
+        }
+      }, 1200)
+    );
+  }
+}
+})()</script><script id="respec-highlight-vars">(() => {
 // @ts-check
 
 if (document.respec) {
