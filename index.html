@@ -1219,9 +1219,9 @@
       JWS Compact Serialization in |data|'s own property "`request`". For
       multisigned requests, "`response_mode`" is a claim in the payload of the
       JWS JSON Serialization |data|, taken from |data|'s own property
-      "`payload`" [[RFC7515]]. If the [=user agent=] cannot read
-      "`response_mode`", [=credential request coordinator/validate request
-      data=] returns failure.
+      "`payload`" [[RFC7515]]. If |protocol| is one of these and the [=user
+      agent=] cannot read "`response_mode`", [=credential request
+      coordinator/validate request data=] returns failure.
     </p>
     <aside class="note">
       <p>
