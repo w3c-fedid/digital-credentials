@@ -331,7 +331,7 @@
         Similarly, when a site needs to [=digital credential/issuance|issue=] a
         digital credential, the [[[#DC-API|Digital Credentials API]]] mediates
         the issuance of a digital credential between the site, the user agent,
-        and the [=holder=]'s [=credential manager=], via a [=credential manager
+        and the [=holder's=] [=credential manager=], via a [=credential manager
         chooser=].
       </p>
       <h3>
@@ -941,14 +941,14 @@
           </li>
         </ol>
       </li>
-      <li>Assert: the [=credential request coordinator=]'s [=credential request
+      <li>Assert: the [=credential request coordinator's=] [=credential request
       coordinator/active promise=] is `null`.
       </li>
       <li>Set the [=credential request coordinator=] [=credential request
       coordinator/interaction state=] to "[=credential request
       coordinator/requesting=]".
       </li>
-      <li>Set the [=credential request coordinator=]'s [=credential request
+      <li>Set the [=credential request coordinator's=] [=credential request
       coordinator/active promise=] to |promise|.
       </li>
       <li>Set the [=credential request coordinator=]'s [=credential request
@@ -986,13 +986,13 @@
               `Credential`=] before this algorithm is invoked.
             </p>
           </li>
-          <li>Set the [=credential request coordinator=]'s [=credential request
+          <li>Set the [=credential request coordinator's=] [=credential request
           coordinator/abort signal=] to |signal|.
           </li>
           <li>Let |abortAlgorithm| be the following algorithm, closing over
           |promise| and |signal|:
             <ol>
-              <li>If the [=credential request coordinator=]'s [=credential
+              <li>If the [=credential request coordinator's=] [=credential
               request coordinator/active promise=] is not |promise|, return.
               </li>
               <li>[=credential request coordinator/Abort the credential
@@ -1000,7 +1000,7 @@
               </li>
             </ol>
           </li>
-          <li>Set the [=credential request coordinator=]'s [=credential request
+          <li>Set the [=credential request coordinator's=] [=credential request
           coordinator/abort algorithm=] to |abortAlgorithm|.
           </li>
           <li>[=AbortSignal/Add=] |abortAlgorithm| to |signal|.
@@ -1181,10 +1181,10 @@
       credential request</dfn> given a JavaScript value |error|:
     </p>
     <ol class="algorithm">
-      <li>If the [=credential request coordinator=]'s [=credential request
+      <li>If the [=credential request coordinator's=] [=credential request
       coordinator/active promise=] is `null`, return.
       </li>
-      <li>Let |activePromise| be the [=credential request coordinator=]'s
+      <li>Let |activePromise| be the [=credential request coordinator's=]
       [=credential request coordinator/active promise=].
       </li>
       <li>If the [=credential request coordinator=] is in the "[=credential
@@ -1221,7 +1221,7 @@
       <li>[=Queue a global task=] on the [=DOM manipulation task source=] given
       |promise|'s [=relevant global object=] to perform the following steps:
         <ol>
-          <li>If the [=credential request coordinator=]'s [=credential request
+          <li>If the [=credential request coordinator's=] [=credential request
           coordinator/active promise=] is not |promise|, then return.
           </li>
           <li>[=credential request coordinator/Clear the abort signal=].
@@ -1243,19 +1243,19 @@
       signal</dfn>:
     </p>
     <ol class="algorithm">
-      <li>Let |signal| be the [=credential request coordinator=]'s [=credential
+      <li>Let |signal| be the [=credential request coordinator's=] [=credential
       request coordinator/abort signal=].
       </li>
-      <li>Let |abortAlgorithm| be the [=credential request coordinator=]'s
+      <li>Let |abortAlgorithm| be the [=credential request coordinator's=]
       [=credential request coordinator/abort algorithm=].
       </li>
       <li>If |signal| is not `null` and |abortAlgorithm| is not `null`,
       [=AbortSignal/Remove=] |abortAlgorithm| from |signal|.
       </li>
-      <li>Set the [=credential request coordinator=]'s [=credential request
+      <li>Set the [=credential request coordinator's=] [=credential request
       coordinator/abort signal=] to `null`.
       </li>
-      <li>Set the [=credential request coordinator=]'s [=credential request
+      <li>Set the [=credential request coordinator's=] [=credential request
       coordinator/abort algorithm=] to `null`.
       </li>
     </ol><!--
@@ -1269,13 +1269,13 @@
       idle</dfn>:
     </p>
     <ol class="algorithm">
-      <li>Set the [=credential request coordinator=]'s [=credential request
+      <li>Set the [=credential request coordinator's=] [=credential request
       coordinator/active promise=] to `null`.
       </li>
-      <li>Set the [=credential request coordinator=]'s [=credential request
+      <li>Set the [=credential request coordinator's=] [=credential request
       coordinator/active document=] to `null`.
       </li>
-      <li>Set the [=credential request coordinator=]'s [=credential request
+      <li>Set the [=credential request coordinator's=] [=credential request
       coordinator/interaction state=] to "[=credential request
       coordinator/idle=]".
       </li>
@@ -1345,7 +1345,7 @@
       [=navigable/top-level traversable=] of |document|'s [=node navigable=].
       </li>
       <li>Let |topLevelOrigin| be |topLevelDocument|'s [=relevant settings
-      object=]'s [=environment settings object/origin=].
+      object's=] [=environment settings object/origin=].
       </li>
       <li>Let |requestData| be a new [=request context=] whose [=request
       context/requests=] is |validatedRequests|, [=request context/document
@@ -1409,7 +1409,7 @@
               When the two origins differ, presenting only the [=request
               context/document origin=] can prevent the user from associating
               the request with the site they are visiting, as that origin is
-              typically not reflected in the [=user agent=]'s address bar. When
+              typically not reflected in the [=user agent's=] address bar. When
               the two origins differ, presenting only the [=request
               context/top-level origin=] can mislead the user about which party
               is requesting presentation or issuance of the [=digital
@@ -1507,7 +1507,7 @@
               source=] given |document|'s [=relevant global object=] to perform
               the following steps:
                 <ol>
-                  <li>If the [=credential request coordinator=]'s [=credential
+                  <li>If the [=credential request coordinator's=] [=credential
                   request coordinator/active promise=] is not |promise|, then
                   return.
                   </li>
@@ -1868,11 +1868,11 @@
       </dt>
       <dd>
         An [=origin=]; the [=origin=] in which the request was made, that is,
-        the [=relevant settings object=]'s [=environment settings
+        the [=relevant settings object's=] [=environment settings
         object/origin=] passed by [[[credential-management]]] to the internal
         methods in [[[#credential-management-integration]]]. When the request
         is made from a [=Document=] embedded in a cross-origin context, this is
-        the embedded [=Document=]'s [=origin=] and not the [=request
+        the embedded [=Document's=] [=origin=] and not the [=request
         context/top-level origin=].
       </dd>
       <dt>
@@ -1946,7 +1946,7 @@
       <li>Let |signal| be |options|'s {{CredentialRequestOptions/signal}}, if
       present.
       </li>
-      <li>Let |global| be [=this=]'s [=relevant global object=].
+      <li>Let |global| be [=this's=] [=relevant global object=].
       </li>
       <li>Return the result of [=credential request coordinator/prepare
       credential requests=] given |global|, |origin|, |requests|, and |signal|.
@@ -1991,7 +1991,7 @@
       <li>Let |signal| be |options|'s {{CredentialCreationOptions/signal}}, if
       present.
       </li>
-      <li>Let |global| be [=this=]'s [=relevant global object=].
+      <li>Let |global| be [=this's=] [=relevant global object=].
       </li>
       <li>Return the result of [=credential request coordinator/prepare
       credential requests=] given |global|, |origin|, |requests|, and |signal|.
@@ -2184,7 +2184,7 @@
       </p>
       <dl>
         <dt>
-          <dfn>OS or Device Compromise</dfn>
+          OS or Device Compromise
         </dt>
         <dd>
           An attacker who gains control over the user's operating system or
@@ -2194,7 +2194,7 @@
           hardware-backed keystores.
         </dd>
         <dt>
-          <dfn>Malicious Credential Managers</dfn>
+          Malicious Credential Managers
         </dt>
         <dd>
           A user might install, or be coerced by institutional mandate or
@@ -2227,6 +2227,25 @@
           [[[#encrypting-credential-responses|response encryption]]] and
           encouraging [[[#signing-presentation-requests|signed requests]]]) to
           steer requests through the most secure path.
+        </dd>
+        <dt>
+          Presentation Linkability
+        </dt>
+        <dd>
+          A [=verifier=] correlates [=digital credential/presentation
+          responses=] across contexts, alone or colluding with other
+          [=verifiers=] (verifier-verifier linkability), or colludes with an
+          [=issuer=] to link a [=digital credential/presentation response=]
+          back to its issuance (verifier-issuer linkability). Whether a
+          presentation is linkable is determined by the [=digital
+          credential/presentation protocol=], credential format, requested
+          [=claims=], and issuance practices. The API cannot by itself
+          guarantee unlinkability, but [=user agents=] can still reduce
+          linkability risks through their permission experience. This threat
+          remains relevant here because the [=user agent=] cannot observe the
+          contents of an opaque [=digital credential/presentation response=]
+          and so adopts a conservative posture that assumes a presentation may
+          be linkable. See [[[#unlinkable-presentations]]].
         </dd>
       </dl>
       <h3>
@@ -2295,7 +2314,7 @@
       <p>
         This mitigates [=Unauthorized Cross-Origin Access=]: the party that is
         shown to the user, and that is requesting presentation or issuance of
-        the [=digital credential=], reflects the [=user agent=]'s own
+        the [=digital credential=], reflects the [=user agent's=] own
         determination of who is asking, rather than a value the requesting
         content can choose.
       </p>
@@ -2677,7 +2696,7 @@
           Because of this spectrum of preferences and use cases, it can be
           difficult for a [=user agent=] to discern whether a user means to
           expose their personal information or is being tricked into doing so.
-          It is thus the [=user agent=]'s responsibility to ensure that every
+          It is thus the [=user agent's=] responsibility to ensure that every
           user understands what data they are sharing and who will participate
           in the exchange of information, before the exchange begins.
         </p>
@@ -2694,7 +2713,7 @@
           that involves multiple independent parties, the [=digital
           credential/presentation protocol=] and credential format used by
           these parties for exchanging user information are crucial to the
-          [=user agent=]'s goal of protecting user privacy.
+          [=user agent's=] goal of protecting user privacy.
         </p>
         <h4>
           Presentation Protocol Considerations for User Privacy
@@ -2712,12 +2731,12 @@
           selective disclosure by allowing the [=verifier=] to specify the
           exact claims needed.
         </p>
-        <h5>
+        <h5 id="unlinkable-presentations">
           Unlinkable presentations
         </h5>
         <p>
           [[[credential-considerations#unlinkable-presentations|Unlinkability]]]
-          is a property that ensures that, if a user presents attributes from a
+          is a property that ensures that, if a user presents [=claims=] from a
           credential multiple times, [=verifiers=] cannot link these separate
           presentations to conclude they concern the same user
           (verifier-verifier linkability), or that [=verifiers=] cannot collude
@@ -2728,26 +2747,36 @@
           individual [=verifiers=].
         </p>
         <p>
-          While the latter is achievable, e.g. through
-          [[[vc-data-model#zero-knowledge-proofs|zero-knowledge proofs]]],
-          design choices of the API such as encrypted responses make it
-          impossible for a [=user agent=] to prove that verifier-issuer
-          unlinkability was achieved in practice. Nonetheless, protocols are
-          requested to limit linkability wherever possible.
+          The latter is achievable, e.g. through
+          [[[vc-data-model#zero-knowledge-proofs|zero-knowledge proofs]]].
+          Protocols are requested to limit linkability wherever possible.
         </p>
         <p>
-          Note that unlinkability is exclusively a consideration for attributes
-          that cannot be linked to a specific user identity. Inherently
-          linkable attributes such as names, driver's license numbers, or phone
+          Note that unlinkability is exclusively a consideration for claims
+          that do not by themselves identify a specific user. Inherently
+          linkable properties such as names, driver's license numbers, or phone
           numbers do not benefit from unlinkability.
         </p>
         <p>
           Through the Digital Credentials API, the [=user agent=] can help
-          [=verifiers=] and [=credential managers=] exchange unlinkable
-          attributes, but, because of response encryption, it cannot guarantee
-          that no linkable information is passed between [=verifiers=] and
-          [=credential managers=]. It is recommended that [=user agents=]
-          account for this fact in their user permission experience.
+          [=verifiers=] and [=credential managers=] exchange unlinkable claims,
+          but it does not by itself make a [=digital credential/presentation
+          response=] unlinkable: where unlinkability is achieved, it is a
+          property of the credential format, [=digital credential/presentation
+          protocol=], and credential [=claims=] in use, as well as how the
+          [=issuer=] and [=holder=] issue and present the credential. Because
+          the [=user agent=] cannot observe the contents of an opaque [=digital
+          credential/presentation response=], it cannot confirm that any such
+          unlinkability property holds, and therefore assumes a presentation
+          may be linkable, both across [=verifiers=] (verifier-verifier
+          linkability) and back to the [=issuer=] (verifier-issuer
+          linkability). It is recommended that [=user agents=] account for this
+          in their permission experience: for example, by not implying that a
+          presentation is anonymous or unlinkable based solely on the requested
+          [=claims=], by indicating when presenting the requested information
+          may enable tracking (see [[[#user-permission-and-transparency]]]),
+          and, where appropriate to the risk of the request, by applying higher
+          friction and clear messaging.
         </p>
         <p class="issue" data-number="279">
           Which level of unlinkability is the goal for this API? Can we
@@ -2826,7 +2855,7 @@
           to request specific attributes or credentials. This is particularly
           useful when exchanging sensitive data, such as from government-issued
           credentials. Verifier authorization can limit unnecessary or abusive
-          credential requests, and ensure that a [=verifier=]'s access is
+          credential requests, and ensure that a [=verifier's=] access is
           restricted to the specific credential attributes it registered for.
         </p>
         <p>
@@ -2900,7 +2929,7 @@
         </p>
         <ul>
           <li>Ideally, [=verifiers=] would self-regulate their requests for
-          credentials. However, from a [=user agent=]'s perspective,
+          credentials. However, from a [=user agent's=] perspective,
           [=verifiers=] are potential attackers, and might not consider the
           user's best interest in their designs. The Digital Credentials API
           operates from an assumption that all [=verifiers=] might have
@@ -2936,7 +2965,7 @@
         </p>
         <p>
           A key component of risk mitigation and ensuring user control that
-          applies to both types of credentials is the [=user agent=]'s ability
+          applies to both types of credentials is the [=user agent's=] ability
           to inspect the credential request metadata and make decisions or UI
           presentation based on it. This specification ensures this [=user
           agent=] access through protocol requirements to transmit requests
@@ -3183,10 +3212,10 @@
         </p>
         <p>
           This attack might be harder for third-party attackers (such as
-          scripts embedded on the [=verifier=]'s pages but not actively
+          scripts embedded on the [=verifier's=] pages but not actively
           collaborating with them for the purpose of tracking) because response
           encryption is mandatory and responses should be decrypted on the
-          [=verifier=]'s server. The [=verifier=] could thus ensure not to
+          [=verifier's=] server. The [=verifier=] could thus ensure not to
           reflect back decrypted information to client-side JavaScript. Not all
           [=verifiers=] will choose to do so, however.
         </p>
@@ -3375,7 +3404,7 @@
           <li>Any evaluations and attestations of this information, if
           available.
           </li>
-          <li>Assertions of the [=verifier=]'s legitimacy and registration for
+          <li>Assertions of the [=verifier's=] legitimacy and registration for
           accessing the credential, such as <a href=
           "https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/main/docs/annexes/annex-2/annex-2-high-level-requirements.md#a2327-topic-27---registration-of-pid-providers-providers-of-qeaas-pub-eaas-and-non-qualified-eaas-and-relying-parties">
             EUDI access and registration certificates</a>.
@@ -3771,9 +3800,9 @@
         <li>If |action| is `"clear"`:
           <ol>
             <li>If |context| is not `null`, remove the entry for |context| from
-            the WebDriver [=session=]'s [=active virtual wallet behavior=].
+            the WebDriver [=session's=] [=active virtual wallet behavior=].
             </li>
-            <li>Else, set the WebDriver [=session=]'s [=active virtual wallet
+            <li>Else, set the WebDriver [=session's=] [=active virtual wallet
             behavior=] to `null`.
             </li>
           </ol>
@@ -3783,11 +3812,11 @@
             <li>Let |behavior| be a tuple of (|action|, |protocol|,
             |response|).
             </li>
-            <li>If |context| is not `null`, set the WebDriver [=session=]'s
+            <li>If |context| is not `null`, set the WebDriver [=session's=]
             <dfn>active virtual wallet behavior</dfn> for the browsing context
             ID |context| to |behavior|.
             </li>
-            <li>Else, set the WebDriver [=session=]'s default [=active virtual
+            <li>Else, set the WebDriver [=session's=] default [=active virtual
             wallet behavior=] to |behavior|.
             </li>
           </ol>
@@ -3840,11 +3869,11 @@
         </li>
         <li>Let |context ID| be the ID of |global|'s [=browsing context=].
         </li>
-        <li>Let |behavior| be the current WebDriver [=session=]'s [=active
+        <li>Let |behavior| be the current WebDriver [=session's=] [=active
         virtual wallet behavior=] for |context ID|.
         </li>
         <li>If |behavior| is `null`, set |behavior| to the current WebDriver
-        [=session=]'s default [=active virtual wallet behavior=].
+        [=session's=] default [=active virtual wallet behavior=].
         </li>
         <li>If |behavior| is `null`, return `false`.
         </li>
@@ -3873,13 +3902,13 @@
             JavaScript value|parsing=] |JSON string| given |global|'s
             [=relevant realm=].
             </li>
-            <li>Assert: the [=credential request coordinator=]'s [=credential
+            <li>Assert: the [=credential request coordinator's=] [=credential
             request coordinator/active promise=] is |promise|.
             </li>
             <li>[=Queue a global task=] on the [=DOM manipulation task source=]
             given |global| to perform the following steps:
               <ol>
-                <li>If the [=credential request coordinator=]'s [=credential
+                <li>If the [=credential request coordinator's=] [=credential
                 request coordinator/active promise=] is not |promise|, then
                 return.
                 </li>
