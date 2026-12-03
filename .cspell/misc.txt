@@ -10,3 +10,5 @@ fingerprinters
 birthdates
 reidentify
 multisigned
+sandboxed
+digitalcredentials
