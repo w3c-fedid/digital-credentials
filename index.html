@@ -200,7 +200,7 @@ ul.index code{color:inherit}
 #index-defined-here .print-only{display:initial}
 }
 </style>
-<meta name="revision" content="e8a1c6970ff9023bf5769dd2d1a74c68b90e259b">
+<meta name="revision" content="43069368a6abd226a41a9aa25e73a4af66697578">
 <meta name="description" content="This document specifies an API enabling user agents to mediate the
         presentation and issuance of digital credentials, such as a
         driver's license, government-issued identification card, or
@@ -356,7 +356,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   "xref": {
     "profile": "web-platform"
   },
-  "gitRevision": "e8a1c6970ff9023bf5769dd2d1a74c68b90e259b",
+  "gitRevision": "43069368a6abd226a41a9aa25e73a4af66697578",
   "publishISODate": "2026-12-03T00:00:00.000Z",
   "generatedSubtitle": "W3C Editor's Draft 03 December 2026"
 }</script>
@@ -1483,10 +1483,21 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       </li>
       <li>If <var data-type="AbortSignal">signal</var> was passed, then:
         <ol>
-          <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-2">Assert</a>: <var data-type="AbortSignal">signal</var> is not <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-aborted" id="ref-for-index-term-aborted-for-abortsignal-1">aborted</a>.
+          <li>If <var data-type="AbortSignal">signal</var> is <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-aborted" id="ref-for-index-term-aborted-for-abortsignal-1">aborted</a>, then:
+            <ol>
+              <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-3">Reject the credential request with</a> <var data-type="AbortSignal">signal</var>'s <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-abort-reason" id="ref-for-index-term-abort-reason-for-abortsignal-1">abort reason</a> and
+              <var>promise</var>.
+              </li>
+              <li>Return <var>promise</var>.
+              </li>
+            </ol>
             <div class="note" role="note" id="issue-container-generatedID-6"><div class="note-title marker" id="h-note-5"><span>Note</span></div><p class="">
-              <a data-link-type="dfn" data-lt="aborted" href="https://dom.spec.whatwg.org/#abortsignal-aborted" id="ref-for-index-term-aborted-for-abortsignal-2">Pre-aborted</a> <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortcontroller-signal" id="ref-for-index-term-signals-for-abortcontroller-1">signals</a>
-              are handled by <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#abstract-opdef-request-a-credential" id="ref-for-index-term-request-a-credential-1">request a <code>Credential</code></a> and <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#abstract-opdef-create-a-credential" id="ref-for-index-term-create-a-credential-1">create a <code>Credential</code></a> before this algorithm is invoked.
+              <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#abstract-opdef-request-a-credential" id="ref-for-index-term-request-a-credential-1">request a <code>Credential</code></a> and <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#abstract-opdef-create-a-credential" id="ref-for-index-term-create-a-credential-1">create a <code>Credential</code></a> reject a
+              <a data-link-type="dfn" data-lt="aborted" href="https://dom.spec.whatwg.org/#abortsignal-aborted" id="ref-for-index-term-aborted-for-abortsignal-2">pre-aborted</a> <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortcontroller-signal" id="ref-for-index-term-signal-for-abortcontroller-1">signal</a>
+              before this algorithm runs. A signal can still become aborted
+              while <a data-link-type="dfn|abstract-op" href="#dfn-validate-credential-requests" class="internalDFN" id="ref-for-dfn-validate-credential-requests-2">validate credential requests</a> runs, because serializing request data can call
+              scripts, such as a <code>toJSON()</code> method. A validation error still
+              wins over such an abort, because validation finishes first.
             </p></div>
           </li>
           <li>Set the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-15">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-abort-signal" class="internalDFN" id="ref-for-dfn-abort-signal-1">abort signal</a> to <var data-type="AbortSignal">signal</var>.
@@ -1496,7 +1507,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             <ol>
               <li>If the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-16">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-6">active promise</a> is not <var>promise</var>, return.
               </li>
-              <li><a data-link-type="dfn|abstract-op" href="#dfn-abort-the-credential-request" class="internalDFN" id="ref-for-dfn-abort-the-credential-request-1">Abort the credential request</a> given <var data-type="AbortSignal">signal</var>'s <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-abort-reason" id="ref-for-index-term-abort-reason-for-abortsignal-1">abort reason</a>.
+              <li><a data-link-type="dfn|abstract-op" href="#dfn-abort-the-credential-request" class="internalDFN" id="ref-for-dfn-abort-the-credential-request-1">Abort the credential request</a> given <var data-type="AbortSignal">signal</var>'s <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-abort-reason" id="ref-for-index-term-abort-reason-for-abortsignal-2">abort reason</a>.
               </li>
             </ol>
           </li>
@@ -1546,7 +1557,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <div class="note" role="note" id="issue-container-generatedID-7"><div class="note-title marker" id="h-note-6"><span>Note</span></div><p class="">
       Filtering happens before <a data-link-type="dfn" data-lt="Consume user activation" href="https://html.spec.whatwg.org/multipage/interaction.html#consume-user-activation" id="ref-for-index-term-consume-user-activation-2">consuming user activation</a> so that a request whose protocols are all unsupported is
       rejected with a <a data-link-type="exception" data-lt="TypeError" href="https://webidl.spec.whatwg.org/#exceptiondef-typeerror" id="ref-for-index-term-typeerror-exception-2"><code>TypeError</code></a> without consuming the user activation.
-      Subsequent validation in <a data-link-type="dfn|abstract-op" href="#dfn-validate-credential-requests" class="internalDFN" id="ref-for-dfn-validate-credential-requests-2">validate credential requests</a> can safely assume all remaining requests use
+      Subsequent validation in <a data-link-type="dfn|abstract-op" href="#dfn-validate-credential-requests" class="internalDFN" id="ref-for-dfn-validate-credential-requests-3">validate credential requests</a> can safely assume all remaining requests use
       supported protocols.
     </p></div>
     </section><section id="validate-credential-requests"><div class="header-wrapper"><h3 id="x6-4-validate-credential-requests"><bdi class="secno">6.4 </bdi>
@@ -1681,7 +1692,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           </li>
         </ol>
       </li>
-      <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-3">Reject the credential request with</a>
+      <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-4">Reject the credential request with</a>
       <var>error</var> and <var>activePromise</var>.
       </li>
     </ol>
@@ -1874,7 +1885,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
               <li>Let <var>error</var> be a newly created "<a data-link-type="exception" href="https://webidl.spec.whatwg.org/#notallowederror" id="ref-for-index-term-notallowederror-exception-6"><code>NotAllowedError</code></a>"
               <a data-link-type="interface" data-lt="DOMException" href="https://webidl.spec.whatwg.org/#idl-DOMException" id="ref-for-index-term-domexception-interface-9"><code>DOMException</code></a>.
               </li>
-              <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-4">Reject the credential request with</a> <var>error</var> and <var data-type="Promise">promise</var>.
+              <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-5">Reject the credential request with</a> <var>error</var> and <var data-type="Promise">promise</var>.
               </li>
               <li>Return.
               </li>
@@ -1910,7 +1921,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
                   </dd>
                 </dl>
               </li>
-              <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-5">Reject the credential request with</a> <var>error</var> and <var data-type="Promise">promise</var>.
+              <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-6">Reject the credential request with</a> <var>error</var> and <var data-type="Promise">promise</var>.
               </li>
               <li>Return.
               </li>
@@ -2661,7 +2672,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         <cite><a data-matched-text="[[[secure-contexts]]]" href="https://www.w3.org/TR/secure-contexts/">Secure Contexts</a></cite> specification for more information.
       </p>
       <p>
-        To mitigate the risk of <a data-link-type="dfn|abstract-op" href="#dfn-malicious-payloads-to-the-underlying-platform" class="internalDFN" id="ref-for-dfn-malicious-payloads-to-the-underlying-platform-1">malicious payloads to the underlying platform</a>, <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-25">user agents</a> pass request parameters to the <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-25">credential manager</a> using <a data-link-type="dfn" data-lt="serialize a JavaScript value to a JSON string" href="https://infra.spec.whatwg.org/#serialize-a-javascript-value-to-a-json-string" id="ref-for-index-term-serialize-a-javascript-value-to-a-json-string-2">JSON serialization</a> (see <a data-link-type="dfn|abstract-op" href="#dfn-validate-credential-requests" class="internalDFN" id="ref-for-dfn-validate-credential-requests-3">validate credential requests</a>). The underlying platform and <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-26">credential managers</a> are responsible for robustly parsing and validating these
+        To mitigate the risk of <a data-link-type="dfn|abstract-op" href="#dfn-malicious-payloads-to-the-underlying-platform" class="internalDFN" id="ref-for-dfn-malicious-payloads-to-the-underlying-platform-1">malicious payloads to the underlying platform</a>, <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agents-25">user agents</a> pass request parameters to the <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-25">credential manager</a> using <a data-link-type="dfn" data-lt="serialize a JavaScript value to a JSON string" href="https://infra.spec.whatwg.org/#serialize-a-javascript-value-to-a-json-string" id="ref-for-index-term-serialize-a-javascript-value-to-a-json-string-2">JSON serialization</a> (see <a data-link-type="dfn|abstract-op" href="#dfn-validate-credential-requests" class="internalDFN" id="ref-for-dfn-validate-credential-requests-4">validate credential requests</a>). The underlying platform and <a data-link-type="dfn" href="https://www.w3.org/TR/credential-management-1/#credential-manager" id="ref-for-index-term-credential-manager-26">credential managers</a> are responsible for robustly parsing and validating these
         protocol-specific JSON payloads before acting on them.
       </p>
       <p>
@@ -4184,7 +4195,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
         passing an <a data-link-type="interface" data-lt="AbortSignal" href="https://dom.spec.whatwg.org/#abortsignal" id="ref-for-index-term-abortsignal-interface-5"><code>AbortSignal</code></a> as <a data-link-type="dict-member" href="https://www.w3.org/TR/credential-management-1/#dom-credentialrequestoptions-signal" id="ref-for-index-term-signal-for-credentialrequestoptions-3"><code>signal</code></a> (for
         <a data-link-type="method" data-lt="get()" href="https://www.w3.org/TR/credential-management-1/#dom-credentialscontainer-get" id="ref-for-index-term-get-for-credentialscontainer-4"><code>get</code></a><code>()</code>) or <a data-link-type="dict-member" href="https://www.w3.org/TR/credential-management-1/#dom-credentialcreationoptions-signal" id="ref-for-index-term-signal-for-credentialcreationoptions-2"><code>signal</code></a>
         (for <a data-link-type="method" data-lt="create()" href="https://www.w3.org/TR/credential-management-1/#dom-credentialscontainer-create" id="ref-for-index-term-create-for-credentialscontainer-3"><code>create</code></a><code>()</code>), then aborting it with the
-        desired <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-abort-reason" id="ref-for-index-term-abort-reason-for-abortsignal-2">abort reason</a>. This exercises the same abort
+        desired <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#abortsignal-abort-reason" id="ref-for-index-term-abort-reason-for-abortsignal-3">abort reason</a>. This exercises the same abort
         path used by the request algorithms.
       </p></div>
       <div class="example" id="example-simulating-a-wallet-error-with-abortcontroller">
@@ -4241,7 +4252,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
             <li>Let <var>error</var> be a newly created "<a data-link-type="exception" href="https://webidl.spec.whatwg.org/#notallowederror" id="ref-for-index-term-notallowederror-exception-10"><code>NotAllowedError</code></a>"
             <a data-link-type="interface" data-lt="DOMException" href="https://webidl.spec.whatwg.org/#idl-DOMException" id="ref-for-index-term-domexception-interface-15"><code>DOMException</code></a> in <var>global</var>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-realm" id="ref-for-index-term-relevant-realm-3">relevant realm</a>.
             </li>
-            <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-6">Reject the credential request with</a> <var>error</var> and <var>promise</var>.
+            <li><a data-link-type="dfn|abstract-op" href="#dfn-reject-the-credential-request-with" class="internalDFN" id="ref-for-dfn-reject-the-credential-request-with-7">Reject the credential request with</a> <var>error</var> and <var>promise</var>.
             </li>
             <li>Return <code>true</code>.
             </li>
@@ -4254,7 +4265,7 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
             <li>Let <var>JS object</var> be the result of <a data-link-type="dfn" data-lt="parse a JSON string to a JavaScript value" href="https://infra.spec.whatwg.org/#parse-a-json-string-to-a-javascript-value" id="ref-for-index-term-parse-a-json-string-to-a-javascript-value-3">parsing</a> <var>JSON string</var> given <var>global</var>'s
             <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-realm" id="ref-for-index-term-relevant-realm-4">relevant realm</a>.
             </li>
-            <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-3">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-35">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-13">active promise</a> is <var>promise</var>.
+            <li class="assert"><a href="https://infra.spec.whatwg.org/#assert" id="ref-for-index-term-assert-2">Assert</a>: the <a data-link-type="dfn|abstract-op" href="#dfn-credential-request-coordinator" class="internalDFN" id="ref-for-dfn-credential-request-coordinator-35">credential request coordinator's</a> <a data-link-type="dfn|abstract-op" href="#dfn-active-promise" class="internalDFN" id="ref-for-dfn-active-promise-13">active promise</a> is <var>promise</var>.
             </li>
             <li><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task" id="ref-for-index-term-queue-a-global-task-4">Queue a global task</a> on the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source" id="ref-for-index-term-dom-manipulation-task-source-4">DOM manipulation task source</a>
             given <var>global</var> to perform the following steps:
@@ -4578,9 +4589,9 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
   </li><li>
     <span class="index-term" data-href="https://dom.spec.whatwg.org/#abortsignal-remove" id="index-term-remove-for-abortsignal" tabindex="0" aria-haspopup="dialog">Remove (for <code>AbortSignal</code>)</span>
   </li><li>
-    <span class="index-term" data-href="https://dom.spec.whatwg.org/#abortcontroller-signal-abort" id="index-term-signal-abort-for-abortcontroller" tabindex="0" aria-haspopup="dialog">signal abort (for <code>AbortController</code>)</span>
+    <span class="index-term" data-href="https://dom.spec.whatwg.org/#abortcontroller-signal" id="index-term-signal-for-abortcontroller" tabindex="0" aria-haspopup="dialog">signal (for <code>AbortController</code>)</span>
   </li><li>
-    <span class="index-term" data-href="https://dom.spec.whatwg.org/#abortcontroller-signal" id="index-term-signals-for-abortcontroller" tabindex="0" aria-haspopup="dialog">signals (for <code>AbortController</code>)</span>
+    <span class="index-term" data-href="https://dom.spec.whatwg.org/#abortcontroller-signal-abort" id="index-term-signal-abort-for-abortcontroller" tabindex="0" aria-haspopup="dialog">signal abort (for <code>AbortController</code>)</span>
   </li>
         </ul>
       </li><li>
@@ -5777,11 +5788,11 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-validate-credential-requests-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> 
+      <a href="#ref-for-dfn-validate-credential-requests-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> <a href="#ref-for-dfn-validate-credential-requests-2" title="Reference 2">(2)</a> 
     </li><li>
-      <a href="#ref-for-dfn-validate-credential-requests-2" title="§ 6.3 Filter credential requests">§ 6.3 Filter credential requests</a> 
+      <a href="#ref-for-dfn-validate-credential-requests-3" title="§ 6.3 Filter credential requests">§ 6.3 Filter credential requests</a> 
     </li><li>
-      <a href="#ref-for-dfn-validate-credential-requests-3" title="§ 10.2 Mitigations">§ 10.2 Mitigations</a> 
+      <a href="#ref-for-dfn-validate-credential-requests-4" title="§ 10.2 Mitigations">§ 10.2 Mitigations</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-abort-the-credential-request" aria-label="Details for definition: abort the credential request">
@@ -5807,13 +5818,13 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-reject-the-credential-request-with-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> <a href="#ref-for-dfn-reject-the-credential-request-with-2" title="Reference 2">(2)</a> 
+      <a href="#ref-for-dfn-reject-the-credential-request-with-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> <a href="#ref-for-dfn-reject-the-credential-request-with-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-reject-the-credential-request-with-3" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-dfn-reject-the-credential-request-with-3" title="§ 6.5 Abort the credential request">§ 6.5 Abort the credential request</a> 
+      <a href="#ref-for-dfn-reject-the-credential-request-with-4" title="§ 6.5 Abort the credential request">§ 6.5 Abort the credential request</a> 
     </li><li>
-      <a href="#ref-for-dfn-reject-the-credential-request-with-4" title="§ 6.10 Initiate the credential request">§ 6.10 Initiate the credential request</a> <a href="#ref-for-dfn-reject-the-credential-request-with-5" title="Reference 2">(2)</a> 
+      <a href="#ref-for-dfn-reject-the-credential-request-with-5" title="§ 6.10 Initiate the credential request">§ 6.10 Initiate the credential request</a> <a href="#ref-for-dfn-reject-the-credential-request-with-6" title="Reference 2">(2)</a> 
     </li><li>
-      <a href="#ref-for-dfn-reject-the-credential-request-with-6" title="§ 14.2 Handle Virtual Wallet Behavior">§ 14.2 Handle Virtual Wallet Behavior</a> 
+      <a href="#ref-for-dfn-reject-the-credential-request-with-7" title="§ 14.2 Handle Virtual Wallet Behavior">§ 14.2 Handle Virtual Wallet Behavior</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-clear-the-abort-signal" aria-label="Details for definition: clear the abort signal">
@@ -7525,9 +7536,9 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-index-term-abort-reason-for-abortsignal-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> 
+      <a href="#ref-for-index-term-abort-reason-for-abortsignal-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> <a href="#ref-for-index-term-abort-reason-for-abortsignal-2" title="Reference 2">(2)</a> 
     </li><li>
-      <a href="#ref-for-index-term-abort-reason-for-abortsignal-2" title="§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command">§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command</a> 
+      <a href="#ref-for-index-term-abort-reason-for-abortsignal-3" title="§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command">§ 14.1.2.1 The digitalCredentials.setVirtualWalletBehavior Command</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-aborted-for-abortsignal" aria-label="Details for definition: aborted (for AbortSignal)">
@@ -7626,6 +7637,19 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <a href="#ref-for-index-term-remove-for-abortsignal-1" title="§ 6.7 Clear the abort signal">§ 6.7 Clear the abort signal</a> 
     </li>
   </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-signal-for-abortcontroller" aria-label="Details for definition: signal (for AbortController)">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="https://dom.spec.whatwg.org/#abortcontroller-signal" aria-label="Permalink for definition: signal (for AbortController). Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-index-term-signal-for-abortcontroller-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> 
+    </li>
+  </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-signal-abort-for-abortcontroller" aria-label="Details for definition: signal abort (for AbortController)">
       <span class="caret"></span>
       <div>
@@ -7637,19 +7661,6 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <ul class="dfn-panel-refs">
     <li>
       <a href="#ref-for-index-term-signal-abort-for-abortcontroller-1" title="§ 6.1 Interaction states">§ 6.1 Interaction states</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-signals-for-abortcontroller" aria-label="Details for definition: signals (for AbortController)">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="https://dom.spec.whatwg.org/#abortcontroller-signal" aria-label="Permalink for definition: signals (for AbortController). Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-index-term-signals-for-abortcontroller-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-object" aria-label="Details for definition: Object">
@@ -8111,9 +8122,9 @@ interface <a class="internalDFN idlID" data-link-type="interface" href="#dom-dig
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-index-term-assert-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> <a href="#ref-for-index-term-assert-2" title="Reference 2">(2)</a> 
+      <a href="#ref-for-index-term-assert-1" title="§ 6.2 Prepare credential requests">§ 6.2 Prepare credential requests</a> 
     </li><li>
-      <a href="#ref-for-index-term-assert-3" title="§ 14.2 Handle Virtual Wallet Behavior">§ 14.2 Handle Virtual Wallet Behavior</a> 
+      <a href="#ref-for-index-term-assert-2" title="§ 14.2 Handle Virtual Wallet Behavior">§ 14.2 Handle Virtual Wallet Behavior</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-code-points" aria-label="Details for definition: code points">
