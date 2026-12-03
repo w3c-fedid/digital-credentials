@@ -3129,18 +3129,20 @@
           with the desire to enable the ecosystem to develop new credential
           formats without explicit [=user agent=] buy-in.
         </p>
-        <h5>
+        <h4>
           Reporting abuse
-        </h5>
+        </h4>
         <p>
-          This specification does not define a way for users to report a
-          [=verifier=] that makes unnecessary and abusive requests. A browser
-          can let a user report a deceptive website, and safe browsing services
-          accept those reports. A European Digital Identity specification
-          describes how a wallet lets a user report a relying party to a data
-          protection authority. The European specification covers requests that
-          look unlawful or suspicious. For details, see
-          [[?eudi-reporting-to-dpa]].
+          This specification does not define a mechanism for users to report a
+          [=verifier=] that makes unnecessary or abusive requests (see also
+          [[[credential-considerations#reporting-abuse|reporting abuse]]]).
+          Some browsers allow users to report deceptive websites to safe
+          browsing services, though these mechanisms are not specific to
+          credential requests. Ecosystem-specific specifications can also
+          define reporting flows within a [=credential manager=]; for example,
+          [[?eudi-reporting-to-dpa]] specifies how a digital wallet enables a
+          user to report a [=verifier=] to a data protection authority for
+          allegedly unlawful or suspicious requests.
         </p>
       </section>
       <section>
