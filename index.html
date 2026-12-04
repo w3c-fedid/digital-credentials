@@ -2765,9 +2765,13 @@
         </p>
         <p>
           Note that unlinkability is exclusively a consideration for claims
-          that do not by themselves identify a specific user. Inherently
-          linkable properties such as names, driver's license numbers, or phone
-          numbers do not benefit from unlinkability.
+          that do not identify a specific user, alone or combined with other
+          presented or verifier-known claims. Inherently linkable properties
+          such as names, driving license numbers, or phone numbers do not
+          benefit from unlinkability. Even a presentation without
+          identifying claims can be linked through other data that travels with
+          it, such as an [=issuer=] or device signature (see
+          [[[#leaking-incidental-data]]]).
         </p>
         <p>
           Through the Digital Credentials API, the [=user agent=] can help
