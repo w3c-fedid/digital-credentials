@@ -83,6 +83,13 @@
           date: "2024-09-13",
           publisher: "web.dev"
         },
+        "eudi-reporting-to-dpa": {
+          title: "Specification of Common Interface for reporting of Relying Parties to Data Protection Authorities",
+          href: "https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts8-common-interface-for-reporting-of-wrp-to-dpa.md",
+          date: "2026-08-12",
+          publisher: "European Union",
+          status: "Version 1.0 (Final Version)"
+        },
       },
       xref: {
         profile: "web-platform",
@@ -3284,12 +3291,20 @@
           with the desire to enable the ecosystem to develop new credential
           formats without explicit [=user agent=] buy-in.
         </p>
-        <h5>
+        <h4>
           Reporting abuse
-        </h5>
-        <p class="issue" data-number="267">
-          Consider an interoperable abuse reporting system for [=verifiers=]
-          making unnecessary and abusive requests.
+        </h4>
+        <p>
+          This specification does not define a mechanism for users to report a
+          [=verifier=] that makes unnecessary or abusive requests (see also
+          [[[credential-considerations#reporting-abuse|reporting abuse]]]).
+          Some browsers allow users to report deceptive websites to safe
+          browsing services, though these mechanisms are not specific to
+          credential requests. Ecosystem-specific specifications can also
+          define reporting flows within a [=credential manager=]; for example,
+          [[?eudi-reporting-to-dpa]] specifies how a digital wallet enables a
+          user to report a [=verifier=] to a data protection authority for
+          allegedly unlawful or suspicious requests.
         </p>
       </section>
       <section>
