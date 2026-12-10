@@ -2132,7 +2132,8 @@
       The [[[#DC-API|Digital Credentials API]]] is a [=powerful feature=] that
       requires [=express permission=] from an end-user. This requirement is
       normatively enforced when calling {{CredentialsContainer}}'s
-      {{CredentialsContainer/get()}} method.
+      {{CredentialsContainer/get()}} and {{CredentialsContainer/create()}}
+      methods.
     </p>
     <section id="permissions-policy" data-cite="permissions-policy">
       <!--
@@ -3347,6 +3348,48 @@
           likely gets shared with the [=verifier=] beyond what was requested,
           and, more broadly, by identifying and blocking fingerprinting through
           the API by [=verifiers=].
+        </p>
+        <h4 id="tracking-through-credential-issuance">
+          Tracking through credential issuance
+        </h4>
+        <p>
+          A site can also misuse [=digital credential/issuance requests=] via
+          {{CredentialsContainer/create()}} as a
+          [[[fingerprinting-guidance#cookie_like_setting_retrieving_local_state|cookie-like
+          local state]]] mechanism (see [[[fingerprinting-guidance]]]). For
+          example, an [=issuer=] could issue a seemingly low-risk credential
+          (such as a loyalty or membership card) containing unique identifiers,
+          signatures, or other distinguishing characteristics, and later
+          request that credential through {{CredentialsContainer/get()}} on the
+          same or a colluding origin to track or reidentify the user across
+          browsing sessions or after the user clears browsing data (see
+          [[[#data-clearing-and-persistent-state]]]).
+        </p>
+        <p>
+          A [=user agent=] generally cannot detect whether a [=digital
+          credential/issuance request=] is intended for tracking. While the
+          initial [=digital credential/issuance request=] passes through the
+          [=user agent=], the credential itself and the issuance exchange occur
+          out-of-band between the [=credential manager=] and the [=issuer=] and
+          are opaque to the [=user agent=]. Moreover, a credential issued for
+          tracking is structurally indistinguishable from a legitimate
+          non-government credential.
+        </p>
+        <p>
+          Instead, this specification relies on existing [=user agent=]
+          safeguards and [=credential manager=] controls. At the [=user agent=]
+          layer, {{CredentialsContainer/create()}} requires [=transient
+          activation=], mandatory [=user mediation=], and the
+          <a>"digital-credentials-create"</a> [=policy-controlled feature=]
+          (defaulting to [=default allowlist/'self'=]), preventing silent or
+          third-party drive-by issuance. [=User agents=] can also apply local
+          policy or rate-limiting during [=credential request
+          coordinator/validate credential requests=] and reject abusive
+          requests with a {{"NotAllowedError"}} {{DOMException}}. At the
+          [=credential manager=] layer, clearly presenting the [=issuer's=]
+          identity and the [=claims=] being issued, and allowing users to
+          inspect and delete issued credentials, helps users recognize and
+          remove unwanted tracking credentials.
         </p>
         <h4>
           Revealing device properties through protocol availability
