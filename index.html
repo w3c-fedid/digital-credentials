@@ -2965,14 +2965,29 @@
           restricted to the specific credential attributes it registered for.
         </p>
         <p>
-          Checking verifier authorization is usually handled by the
-          [=credential manager=], but [=user agents=] could find the presence
-          of such a scheme helpful in preventing API abuse and designing a
-          well-informed user permission experience.
+          This specification does not require protocols to define a single
+          verifier authorization scheme or public-key infrastructure that
+          [=user agents=] can independently verify. Trust anchors, registration
+          frameworks, and governing authorities are specific to individual
+          ecosystems and jurisdictions, and maintaining them globally at the
+          [=user agent=] layer does not scale. Mandating a universal
+          authorization requirement across all requests would also centralize
+          trust and impede legitimate uses of
+          [[[#non-government-issued-credentials|non-government credentials]]]
+          where no formal verifier registration exists.
         </p>
-        <p class="issue" data-number="281">
-          Should we require protocols to include provisions that allow [=user
-          agents=] to understand verifier authorization?
+        <p>
+          Instead, verifier authorization is enforced in layers. The
+          [=credential manager=] holds the credential, knows its ecosystem
+          trust anchors, and verifies [=verifier=] signatures and authorization
+          certificates (see [[[#signing-presentation-requests]]]). Because
+          requests remain unencrypted, [=user agents=] and platforms can still
+          apply local or platform policy to specific requests (for example,
+          rejecting unsigned requests for government-issued credentials or
+          adding clearer user warnings), while still supporting all required
+          [=digital credential/presentation protocols=] (see [[[#protocols]]])
+          and avoiding credential-availability leaks (see
+          [[[#avoiding-leaks-of-credential-availability]]]).
         </p>
         <h5>
           Encrypting credential responses
@@ -3200,7 +3215,10 @@
           exchange of personal information from government credentials without
           any [=verifier=] authentication scheme. It is recommended that a
           higher level of friction and clear user messaging that highlights the
-          involved risk be applied to these types of exchanges.
+          involved risk be applied to these types of exchanges. As described in
+          [[[#support-for-verifier-authorization]]], [=user agents=] and
+          platforms can also reject such requests under local or platform
+          policy.
         </p>
         <h4>
           Non-government-issued credentials
