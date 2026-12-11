@@ -15,3 +15,5 @@ digitalcredentials
 ciphertext
 dcql
 dcapi
+issuerauth
+deviceauth
