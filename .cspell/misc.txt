@@ -13,3 +13,5 @@ multisigned
 sandboxed
 digitalcredentials
 ciphertext
+dcql
+dcapi
