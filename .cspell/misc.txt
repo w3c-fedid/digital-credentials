@@ -13,3 +13,7 @@ multisigned
 sandboxed
 digitalcredentials
 ciphertext
+dcql
+dcapi
+issuerauth
+deviceauth

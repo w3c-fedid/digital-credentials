@@ -224,10 +224,10 @@
       </p>
       <pre class="example js" title=
       "Using the userAgentAllowsProtocol() static method">
-        if (DigitalCredential.userAgentAllowsProtocol("example-protocol")) {
-          // DC API supported. Proceed with issuance or presentation.
+        if (DigitalCredential.userAgentAllowsProtocol("openid4vp-v1-signed")) {
+          // The protocol is supported. Proceed with the request.
         } else {
-          // DC API not supported. Fall back to, for example,
+          // The protocol is not supported. Fall back to, for example,
           // a traditional HTML form-based approach.
           showHTMLForm();
         }
@@ -239,14 +239,18 @@
       <pre class="example js" title=
       "Checking multiple protocols with userAgentAllowsProtocol()">
         const protocols = [
-          "example-issuance-protocol",
-          "another-issuance-protocol"
+          "openid4vp-v1-signed",
+          "org-iso-mdoc",
+          "example-future-protocol"
         ];
-        const supportedProtocols = protocols.filter(DigitalCredential.userAgentAllowsProtocol);
+        const supportedProtocols = protocols.filter(
+          (protocol) =&gt; DigitalCredential.userAgentAllowsProtocol(protocol)
+        );
         if (supportedProtocols.length &gt; 0) {
-          // At least one protocol is supported. Proceed with issuance.
+          // At least one protocol is supported. Each protocol has its own
+          // request data, so build the request for one or more of them.
         } else {
-          // No protocols are supported. Fall back to a different issuance method.
+          // No protocols are supported. Fall back to a different verification method.
         }
       </pre>
       <p>
@@ -261,7 +265,9 @@
         const protocol = [
           "example-new-protocol",
           "example-legacy-protocol",
-        ].find(DigitalCredential.userAgentAllowsProtocol);
+        ].find(
+          (candidate) =&gt; DigitalCredential.userAgentAllowsProtocol(candidate)
+        );
 
         if (protocol) {
           // Use the best protocol this browser supports.
@@ -286,7 +292,7 @@
         &lt;script&gt;
           const button = document.querySelector("button");
           button.addEventListener("click", async () =&gt; {
-            const protocol = "example-request-protocol";
+            const protocol = "openid4vp-v1-signed";
             // Check for DC API and protocol support
             if (!DigitalCredential.userAgentAllowsProtocol(protocol)) {
               // The browser doesn't allow the use of this protocol.
@@ -299,7 +305,11 @@
                 digital: {
                   requests: [{
                     protocol,
-                    data: { /* presentation request data */ }
+                    data: {
+                      // A signed request object (a JWS) that the verifier's
+                      // server created and signed.
+                      request: "eyJhbGciOiJF..."
+                    }
                   }]
                 }
               });
@@ -343,7 +353,8 @@
         digital credential, a site calls the
         `navigator.credentials.`{{CredentialsContainer/create()}} method,
         which, if the user agent supports issuance, would initiate the issuance
-        flow:
+        flow. The [=table of supported presentation and issuance protocols=]
+        shows the status of each issuance protocol.
       </p>
       <pre class="example html" title=
       "Requesting issuance of a digital credential">
@@ -351,7 +362,7 @@
         &lt;script&gt;
           const button = document.querySelector("button");
           button.addEventListener("click", async () =&gt; {
-            const protocol = "example-issuance-protocol";
+            const protocol = "openid4vci-v1";
             // Check for DC API and protocol support
             if (!DigitalCredential.userAgentAllowsProtocol(protocol)) {
               // The browser doesn't allow the use of this protocol.
@@ -374,6 +385,127 @@
           });
         &lt;/script&gt;
       </pre>
+      <h3>
+        What goes in `data`
+      </h3>
+      <p>
+        The structure of {{DigitalCredentialGetRequest/data}} or
+        {{DigitalCredentialCreateRequest/data}} depends on the [=digital
+        credential/presentation protocol=] or [=digital credential/issuance
+        protocol=]. The [=user agent=] forwards it to the [=credential
+        manager=] unchanged, after checking the few values that this
+        specification requires. Before forwarding it, the [=user agent=]
+        serializes it to JSON, so it must hold only values that JSON can
+        represent, which is why binary data appears as base64url text. Beyond
+        that, the specification of each protocol defines what it holds. The
+        [=table of supported presentation and issuance protocols=] links each
+        protocol to its specification. The examples below are for [=digital
+        credential/presentation requests=]. A [=verifier=] normally builds this
+        data on its server. The server creates the nonce, signs the request if
+        the protocol uses signed requests, and keeps the private key that
+        decrypts the response.
+      </p>
+      <p>
+        With {{DigitalCredentialPresentationProtocol/"openid4vp-v1-signed"}},
+        {{DigitalCredentialGetRequest/data}} has one member, `request`, which
+        holds a signed request object as a JWS string [[RFC7515]], such as
+        `"eyJhbGciOiJF..."`. The following shows the payload of that object
+        before the [=verifier=] signs it. The [=user agent=] requires
+        "`response_mode`" to be "`dc_api.jwt`", so the [=credential manager=]
+        encrypts its response:
+      </p>
+      <pre class="example json" title="Payload of a signed OpenID4VP request">
+        {
+          "expected_origins": ["https://rp.example.com"],
+          "client_id": "x509_san_dns:rp.example.com",
+          "response_type": "vp_token",
+          "response_mode": "dc_api.jwt",
+          "nonce": "n-0S6_WzA2Mj",
+          "client_metadata": {
+            "jwks": {
+              "keys": [{
+                "kty": "EC", "kid": "ac", "use": "enc",
+                "crv": "P-256", "alg": "ECDH-ES",
+                "x": "YO4epjifD-KWeq1sL2tNmm36BhXnkJ0He-WqMYrp9Fk",
+                "y": "Hekpm0zfK7C-YccH5iBjcIXgf6YdUvNUac_0At55Okk"
+              }]
+            },
+            "vp_formats_supported": {
+              "mso_mdoc": {
+                "issuerauth_alg_values": [-9, -50],
+                "deviceauth_alg_values": [-9, -50]
+              }
+            }
+          },
+          "dcql_query": {
+            "credentials": [{
+              "id": "my_credential",
+              "format": "mso_mdoc",
+              "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
+              "claims": [
+                { "path": ["org.iso.18013.5.1", "family_name"] },
+                { "path": ["org.iso.18013.5.1", "document_number"] }
+              ]
+            }]
+          }
+        }
+      </pre>
+      <p>
+        [[[OPENID4VP]]] defines every member of this payload. Developers should
+        read it for what each member means and how to sign the request.
+      </p>
+      <p>
+        With {{DigitalCredentialPresentationProtocol/"org-iso-mdoc"}},
+        {{DigitalCredentialGetRequest/data}} has two members, both
+        base64url-encoded CBOR. `deviceRequest` says which documents and
+        elements to ask for, here the family name and document number from a
+        mobile driver's license. `encryptionInfo` holds a fresh nonce and the
+        public key the [=credential manager=] encrypts its response to:
+      </p>
+      <pre class="example json" title="The data of an org-iso-mdoc request">
+        {
+          "deviceRequest": "omd2ZXJzaW9uYzEuMGtk...",
+          "encryptionInfo": "gmVkY2Fwa..."
+        }
+      </pre>
+      <p>
+        Decoded, each string is a CBOR data item [[RFC8949]]. The
+        `itemsRequest` inside `deviceRequest` is CBOR stored in a byte string,
+        shown here unwrapped. `recipientPublicKey` is a COSE key, which uses
+        numbers as its member names:
+      </p>
+      <pre class="example cbor" title="The decoded deviceRequest">
+        {
+          "version": "1.0",
+          "docRequests": [{
+            "itemsRequest": {
+              "docType": "org.iso.18013.5.1.mDL",
+              "nameSpaces": {
+                "org.iso.18013.5.1": {
+                  "family_name": false, "document_number": false
+                }
+              }
+            }
+          }]
+        }
+      </pre>
+      <pre class="example cbor" title="The decoded encryptionInfo">
+        [
+          "dcapi",
+          {
+            "nonce": h'b93051f726d8c8cc47939f3abec046b7',
+            "recipientPublicKey": {
+              1: 2, -1: 1,
+              -2: h'60e3392385041f51403051f2415531cb56dd3f999c71687013aac6768bc8187e',
+              -3: h'e58deb8fdbe907f7dd5368245551a34796f7d2215c440c339bb0f7b67beccdfa'
+            }
+          }
+        ]
+      </pre>
+      <p>
+        [[[ISO18013-7]]] Annex C defines both members. The `deviceRequest`
+        string encodes a DeviceRequest, which [[[ISO18013-5]]] defines.
+      </p>
       <h3>
         Requesting a digital credential across origins
       </h3>
@@ -645,6 +777,13 @@
         `DigitalCredential.`{{DigitalCredential.userAgentAllowsProtocol()}}
         static method. See [[[#checking-if-protocol-is-allowed]]] for an
         example of its use.
+      </p>
+    </aside>
+    <aside class="note" title="What goes in the request data">
+      <p>
+        The specification of each protocol defines what the [=digital
+        credential/presentation request data=] or [=digital credential/issuance
+        request data=] holds. See [[[#what-goes-in-data]]] for examples.
       </p>
     </aside>
     <table class="data">
@@ -3945,7 +4084,7 @@
           const credentialPromise = navigator.credentials.get({
             digital: {
               requests: [{
-                protocol: "example-request-protocol",
+                protocol: "org-iso-mdoc",
                 data: { /* presentation request data */ }
               }]
             },
