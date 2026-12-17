@@ -3524,6 +3524,72 @@
       </section>
       <section>
         <!--
+        // MARK: Centralization of Trust and Limiting User Choice
+        -->
+        <h3>
+          Centralization of Trust and Limiting User Choice
+        </h3>
+        <p>
+          Relying on third-party [=issuer=]-attested [=digital credentials=]
+          where user self-assertion suffices can diminish user agency over
+          [[[privacy-principles#identity|how users present their identity]]]
+          and [[[privacy-principles#support-choosing-info|what information they
+          choose to share]]] (see also
+          [[[credential-considerations#invasions-of-privacy|Invasions of
+          Privacy]]]). For example, if a [=verifier=] requires a [=digital
+          credential=] without offering self-asserted or alternative options,
+          users might be coerced into disclosing institutional attributes that
+          conflict with their contextual or lived identity (such as a legal
+          name or gender marker on a government record), or face exclusion (see
+          [[[#unnecessary-requests-for-credentials]]]).
+        </p>
+        <p>
+          Similarly, users can be constrained in their choice of devices or
+          [=credential managers=] when [=issuers=] only issue credentials into
+          certain [=credential managers=], or [=verifiers=] only accept
+          presentations backed by specific operating systems, hardware
+          enclaves, or certified [=credential managers=]. A [=verifier=] might
+          also request a high-assurance [=digital credential=] not because it
+          needs the attested claims, but to infer that the [=holder=]'s device
+          and [=credential manager=] meet an [=issuer=]'s hardware or software
+          integrity requirements.
+        </p>
+        <p>
+          Because [=digital credential/presentation responses=] are typically
+          encrypted and acceptance policies execute on the [=verifier=], [=user
+          agents=] cannot prevent a [=verifier=] from rejecting presentations
+          based on the [=issuer=], operating system, hardware enclave, or
+          [=credential manager=]. [=User agents=] also cannot prevent an
+          [=issuer=] from issuing only into certain [=credential managers=].
+          [=User agents=] and platforms can avoid adding a limit of their own
+          by keeping the [=digital credential chooser=], used when presenting,
+          and the [=credential manager chooser=], used when issuing, open to
+          user-controlled and cross-device [=credential managers=]. Where a
+          [=user agent=] can tell that a [=digital credential/presentation
+          request=] narrows the accepted options, it can show this to the user
+          before they choose. These measures do not stop [=issuers=] or
+          [=verifiers=] from restricting choice or using credential requests to
+          infer device integrity, and they do not address the risks in the
+          first paragraph.
+        </p>
+        <p>
+          The risks that [=user agents=] cannot prevent depend on [=issuer=]
+          practice, [=verifier=] practice, and ecosystem governance.
+          [=Issuers=] are advised not to unnecessarily restrict which
+          [=credential managers=] they issue into. [=Verifiers=] are advised to
+          preserve non-credential fallback paths where cryptographic
+          attestation is unnecessary, to accept alternative [=issuers=] or
+          credential types where attestation is needed, not to unnecessarily
+          restrict accepted operating systems, hardware enclaves, or
+          [=credential managers=], and not to use credential requests as a
+          proxy for device integrity. Broader ecosystem governance (such as
+          limiting strict requirements to legally mandated cases; see
+          [[[#mitigating-unnecessary-requests-for-government-credentials]]])
+          can further help maintain a balance of interests and user choice.
+        </p>
+      </section>
+      <section>
+        <!--
         // MARK: Data Clearing and Persistent State
         -->
         <h3>
