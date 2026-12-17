@@ -3063,6 +3063,18 @@
           </li>
         </ul>
         <p>
+          While this specification ensures that credential presentation is
+          always mediated by the [=user agent=] and avoids revealing whether a
+          user holds a matching credential (see
+          [[[#avoiding-leaks-of-credential-availability]]]), the API cannot
+          enforce voluntary usage at the [=verifier=] layer or require sites to
+          offer alternative flows. A [=user agent=] has no reliable way to
+          verify whether a site honors an alternative path or gates access on
+          receiving a [=digital credential=]. Preserving voluntary usage and
+          protecting users from coercion therefore relies on legal, regulatory,
+          and ecosystem governance alongside these technical safeguards.
+        </p>
+        <p>
           For a more detailed exploration of how to determine and address
           unnecessary usage, it makes sense to consider government-issued
           credentials and other credentials separately, as they potentially
@@ -3390,6 +3402,14 @@
           agents=] present a user-facing dialog (such as an empty chooser or
           notification) when no matching credentials are found, so that prompt
           dismissal latency is indistinguishable from user cancellation.
+        </p>
+        <p>
+          Because the [=user agent=] cannot inspect opaque [=digital
+          credential/presentation responses=], [=digital
+          credential/presentation protocols=] and [=credential managers=] also
+          play a role in preserving this property by avoiding protocol-level
+          responses or immediate failures that distinguish the absence of a
+          matching credential from user cancellation.
         </p>
       </section>
       <section id="user-permission-and-transparency">
