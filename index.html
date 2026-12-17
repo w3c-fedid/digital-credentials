@@ -3149,21 +3149,35 @@
           integrity requirements.
         </p>
         <p>
-          Because [=digital credential/presentation responses=] are
+          Because [=digital credential/presentation responses=] are typically
           encrypted and acceptance policies execute on the [=verifier=], [=user
-          agents=] cannot prevent a [=verifier=] from rejecting
-          certain [=issuers=] or [=credential managers=]. However, [=user
-          agents=] and platforms can help preserve user choice by keeping the
-          [=digital credential chooser=], used when presenting, and the
-          [=credential manager chooser=], used when issuing, open to
-          user-controlled and cross-device [=credential managers=], and
-          by surfacing clear context when [=digital credential/presentation
-          requests=] narrow accepted options.
-          [=Verifiers=] are advised to preserve non-credential fallback paths
-          where cryptographic attestation is unnecessary and not to use
-          credential requests as a proxy for device integrity. Broader
-          ecosystem governance (such as limiting strict requirements to legally
-          mandated cases; see
+          agents=] cannot prevent a [=verifier=] from rejecting presentations
+          based on the [=issuer=], operating system, hardware enclave, or
+          [=credential manager=]. [=User agents=] also cannot prevent an
+          [=issuer=] from issuing only into certain [=credential managers=].
+          [=User agents=] and platforms can avoid adding a limit of their own
+          by keeping the [=digital credential chooser=], used when presenting,
+          and the [=credential manager chooser=], used when issuing, open to
+          user-controlled and cross-device [=credential managers=]. Where a
+          [=user agent=] can tell that a [=digital credential/presentation
+          request=] narrows the accepted options, it can show this to the user
+          before they choose. These measures do not stop [=issuers=] or
+          [=verifiers=] from restricting choice or using credential requests to
+          infer device integrity, and they do not address the risks in the
+          first paragraph.
+        </p>
+        <p>
+          The risks that [=user agents=] cannot prevent depend on [=issuer=]
+          practice, [=verifier=] practice, and ecosystem governance.
+          [=Issuers=] are advised not to unnecessarily restrict which
+          [=credential managers=] they issue into. [=Verifiers=] are advised to
+          preserve non-credential fallback paths where cryptographic
+          attestation is unnecessary, to accept alternative [=issuers=] or
+          credential types where attestation is needed, not to unnecessarily
+          restrict accepted operating systems, hardware enclaves, or
+          [=credential managers=], and not to use credential requests as a
+          proxy for device integrity. Broader ecosystem governance (such as
+          limiting strict requirements to legally mandated cases; see
           [[[#mitigating-unnecessary-requests-for-government-credentials]]])
           can further help maintain a balance of interests and user choice.
         </p>
