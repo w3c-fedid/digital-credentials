@@ -2953,10 +2953,10 @@
           information vital for informed permission and/or consent.
         </p>
         <h5>
-          Support for verifier authorization
+          Support for verifier identification, authentication, and authorization
         </h5>
         <p>
-          Verifier authorization refers to the process by which a [=verifier=]
+          Verifier identification, authentication, and authorization refers to the process by which a [=verifier=]
           proves its identity and demonstrates that it is legitimately entitled
           to request specific attributes or credentials. This is particularly
           useful when exchanging sensitive data, such as from government-issued
@@ -2966,7 +2966,7 @@
         </p>
         <p>
           This specification does not require protocols to define a single
-          verifier authorization scheme or public-key infrastructure that
+          verifier identification, authentication, or authorization scheme or public-key infrastructure that
           [=user agents=] can independently verify. Trust anchors, registration
           frameworks, and governing authorities are specific to individual
           ecosystems and jurisdictions, and maintaining them globally at the
@@ -2977,7 +2977,7 @@
           where no formal verifier registration exists.
         </p>
         <p>
-          Instead, verifier authorization is enforced in layers. The
+          Instead, verifier identification, authentication, and authorization is enforced in layers. The
           [=credential manager=] holds the credential, knows its ecosystem
           trust anchors, and verifies [=verifier=] signatures and authorization
           certificates (see [[[#signing-presentation-requests]]]). Because
