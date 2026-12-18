@@ -2635,6 +2635,24 @@
           across multiple devices (see
           [[[#cross-device-security-and-proximity]]]).
         </p>
+        <p>
+          Because [=digital credential/presentation requests=] are not
+          end-to-end encrypted to the [=credential manager=], a [=user agent=]
+          (or platform providing the [=digital credential chooser=]; see
+          [[[#multiple-user-agents]]]) can inspect each request as part of its
+          risk analysis and factor the absence of a verifier signature,
+          alongside the sensitivity of the requested credential (see
+          [[[#unnecessary-requests-for-credentials]]]), into the friction and
+          warnings shown to the user. Checking only whether a request carries a
+          syntactic signature does not authenticate the verifier (an in-page
+          attacker can attach a signature with a key of its own), while
+          applying blanket high friction to all unsigned requests (including
+          low-risk exchanges where no verifier key infrastructure exists) risks
+          warning fatigue. When a user declines to proceed, the [=credential
+          request coordinator/initiate the credential request=] steps reject
+          with a {{"NotAllowedError"}} {{DOMException}}, which is
+          indistinguishable from other cancellations.
+        </p>
       </section>
       <section>
         <!--
